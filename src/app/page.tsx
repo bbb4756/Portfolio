@@ -5,13 +5,13 @@ import { MagneticHero } from "@/components/MagneticHero";
 import { EditorialWork } from "@/components/EditorialWork";
 
 const focusSelection = [
-  { slug: "tanstack-query-cache-consistency", title: "TanStack Query 사용자별 캐시 정합성 개선" },
-  { slug: "android-webview-map-rendering", title: "Android WebView 지도 플리커 해결" },
-  { slug: "next-react-major-migration", title: "Next.js 마이그레이션 및 빌드 최적화" },
+  { slug: "tanstack-query-cache-consistency", title: "TanStack Query 사용자별 캐시 정합성 개선", resultIndex: 0 },
+  { slug: "android-webview-map-rendering", title: "Android WebView 지도 플리커 해결", resultIndex: 0 },
+  { slug: "next-react-major-migration", title: "Next.js 마이그레이션 및 빌드 최적화", resultIndex: 1 },
 ];
 
-function firstResult(value: string) {
-  return value.split("\n").map((line) => line.trim().replace(/^[-*]\s*/, "").replace(/\*\*|`/g, "")).find(Boolean) ?? "";
+function resultLine(value: string, index: number) {
+  return value.split("\n").map((line) => line.trim().replace(/^[-*]\s*/, "").replace(/\*\*|`/g, "")).filter(Boolean)[index] ?? "";
 }
 
 export default async function Home() {
@@ -21,7 +21,7 @@ export default async function Home() {
     : projects.filter((project) => project.showOnHome).slice(0, 3);
   const focusCases = focusSelection.flatMap((selection) => {
     const item = cases.find((item) => item.slug === selection.slug);
-    return item ? [{ ...selection, result: firstResult(item.result) }] : [];
+    return item ? [{ ...selection, result: resultLine(item.result, selection.resultIndex) }] : [];
   });
   const developmentExperience = experiences.filter((experience) => experience.projectIds.some((id) => projects.some((project) => project.id === id && project.projectType === "company")));
   const buildCase = cases.find((item) => item.slug === "next-react-major-migration");
