@@ -22,6 +22,7 @@
 .productCase :global(.product-screen-list .phone) { width: min(100%, 268px); margin: 0 auto; transform: none; }
 .productCase :global(.product-showcase .phone) { width: min(100%, 286px); }
 .productCase :global(.contributions-heading h2) { font-size: var(--case-title-size); }
+.productCase :global(.contribution-copy h3) { margin: 0; font-size: 24px; font-weight: 500; line-height: 1.4; letter-spacing: -.025em; }
 .productCase :global(.decision-block), .productCase :global(.product-launch) { display: block; padding-inline: max(var(--content-gutter), calc((100vw - 1080px) / 2)); }
 .productCase :global(.decision-block > .eyebrow) { margin: 0 0 14px; font-size: 11px; }
 .productCase :global(.decision-block h2) { max-width: 800px; margin: 0 0 24px; font-size: var(--case-title-size); line-height: 1.3; }
@@ -44,6 +45,7 @@
   .productCase :global(.product-showcase .product-screen-list > li:nth-child(2)) { margin-top: 0; }
   .productCase :global(.product-screen-list .phone), .productCase :global(.product-showcase .phone) { width: min(100%, 228px); }
   .productCase :global(.decision-block > p), .productCase :global(.decision-block > ul), .productCase :global(.product-launch > p) { font-size: 16px; }
+  .productCase :global(.contribution-copy h3) { font-size: 22px; line-height: 1.45; }
 }
 
 @media (prefers-reduced-motion: reduce) {
