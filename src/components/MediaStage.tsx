@@ -16,7 +16,7 @@ function useReducedMotion() {
   return reduced;
 }
 
-function MediaAsset({ item, active = false }: { item: MediaItem; active?: boolean }) {
+function MediaAsset({ item, active = false, interactive = false }: { item: MediaItem; active?: boolean; interactive?: boolean }) {
   const [failed, setFailed] = useState(false);
   const imageRef = useRef<HTMLImageElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -34,8 +34,8 @@ function MediaAsset({ item, active = false }: { item: MediaItem; active?: boolea
   }, [active, item.file, item.kind]);
   if (failed) return <div className="media-load-error" role="status">Media could not be loaded.</div>;
   if (item.kind === "video") {
-    const shouldLoadSource = active || !item.poster;
-    return <video ref={videoRef} aria-label={item.alt} controls={active} muted={item.muted} loop={item.loop} autoPlay={active} playsInline preload={shouldLoadSource ? "metadata" : "none"} poster={item.poster || undefined} src={shouldLoadSource ? item.file : undefined} onLoadedMetadata={() => {
+    const shouldLoadSource = active || interactive || !item.poster;
+    return <video ref={videoRef} aria-label={item.alt} controls={active || interactive} muted={item.muted} loop={item.loop} autoPlay={active} playsInline preload={shouldLoadSource ? "metadata" : "none"} poster={item.poster || undefined} src={shouldLoadSource ? item.file : undefined} onLoadedMetadata={() => {
       const video = videoRef.current;
       if (!video || active || item.poster || video.currentTime > 0) return;
       video.currentTime = Math.min(0.12, Number.isFinite(video.duration) ? video.duration / 2 : 0.12);
@@ -53,14 +53,14 @@ function visibilityClass(item: MediaItem) {
   return "media-hidden";
 }
 
-function Phone({ item, active, size, frameStyle, targetClass }: { item: MediaItem; active?: boolean; size: Project["presentation"]["deviceSize"]; frameStyle: Project["presentation"]["frameStyle"]; targetClass?: string }) {
+function Phone({ item, active, interactive, size, frameStyle, targetClass }: { item: MediaItem; active?: boolean; interactive?: boolean; size: Project["presentation"]["deviceSize"]; frameStyle: Project["presentation"]["frameStyle"]; targetClass?: string }) {
   const visibility = targetClass ?? visibilityClass(item);
   if (frameStyle === "none") return <figure className={`media-bare phone-${size} ${visibility}`}><MediaAsset item={item} active={active} /></figure>;
   return (
     <figure className={`phone phone-${size} frame-${frameStyle} ${visibility}`}>
       <span className="phone-button phone-button-one" />
       <span className="phone-button phone-button-two" />
-      <div className="phone-screen"><MediaAsset item={item} active={active} /></div>
+      <div className="phone-screen"><MediaAsset item={item} active={active} interactive={interactive} /></div>
     </figure>
   );
 }
@@ -110,10 +110,10 @@ export function MediaStage({ project, media, interactive = false, restrained = f
   );
 }
 
-export function DeviceShowcase({ mediaIds, media, preset }: { mediaIds: string[]; media: MediaItem[]; preset: string }) {
+export function DeviceShowcase({ mediaIds, media, preset, interactive = false }: { mediaIds: string[]; media: MediaItem[]; preset: string; interactive?: boolean }) {
   const items = mediaIds.map((id) => media.find((item) => item.id === id)).filter(Boolean) as MediaItem[];
   const phone = preset !== "browser";
-  return <div className={`block-device block-device-${preset}`}>{items.map((item) => phone ? <Phone key={item.id} item={item} size="source-led" frameStyle="graphite-titanium" /> : <BrowserFrame key={item.id} item={item} />)}</div>;
+  return <div className={`block-device block-device-${preset}`}>{items.map((item) => phone ? <Phone key={item.id} item={item} interactive={interactive} size="source-led" frameStyle="graphite-titanium" /> : <BrowserFrame key={item.id} item={item} />)}</div>;
 }
 
 export function PlayableMedia({ item }: { item: MediaItem }) {
