@@ -5,7 +5,7 @@ import { useEffect, useRef } from "react";
 import type { MediaItem, Project } from "@/lib/schema";
 import { MediaStage } from "@/components/MediaStage";
 
-export function EditorialWork({ projects, media }: { projects: Project[]; media: MediaItem[] }) {
+export function EditorialWork({ projects, media, resultDetailsHref }: { projects: Project[]; media: MediaItem[]; resultDetailsHref?: string }) {
   const listRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -58,7 +58,7 @@ export function EditorialWork({ projects, media }: { projects: Project[]; media:
               <h3><Link href={`/projects/${project.slug}`}>{project.name}</Link></h3>
               {project.subtitle && <small>{project.subtitle}</small>}
               {project.role && <p className="editorial-project-role"><span>Role</span>{project.role}</p>}
-              {result?.summary && <div className="editorial-project-result"><p><strong>{result.summary} · 로컬 빌드 시간 약 {result.label.replace(/^[−-]/, "")} 단축</strong></p><p>{result.value}</p><small>{result.evidence}</small></div>}
+              {result?.summary && <div className="editorial-project-result"><p><strong>로컬 빌드 시간 {result.label.replace(/^[−-]/, "")} 단축</strong></p><small>{result.value} · 캐시 없는 로컬 프로덕션 빌드 기준</small>{resultDetailsHref && <Link href={resultDetailsHref} className="result-details-link">측정 조건 ↗</Link>}</div>}
               <p>{project.listDescription}</p>
               <div className="tag-list">{project.techStack.map((tag) => <span key={tag}>{tag}</span>)}</div>
             </div>
