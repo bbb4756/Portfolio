@@ -305,7 +305,7 @@ img,video{display:block;max-width:100%}
 }
 
 /* Phase 4.3 — editorial project detail experience */
-.contributions{display:block}
+.case-block.contributions{display:block;padding-block:clamp(64px,5vw,72px)}
 .contributions-heading .eyebrow{margin:0 0 14px}
 .contributions-heading h2{margin:0;font-size:32px;font-weight:500;line-height:1.3;letter-spacing:-.025em}
 .contributions-heading{max-width:1080px;margin:0 auto 32px}
