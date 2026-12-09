@@ -55,6 +55,7 @@ export function EditorialWork({ projects, media }: { projects: Project[]; media:
               <span>{String(index + 1).padStart(2, "0")} / {String(projects.length).padStart(2, "0")}</span>
               <h3><Link href={`/projects/${project.slug}`}>{project.name}</Link></h3>
               {project.subtitle && <small>{project.subtitle}</small>}
+              {project.role && <p className="editorial-project-role"><span>Role</span>{project.role}</p>}
               <p>{project.listDescription}</p>
               <div className="tag-list">{project.techStack.map((tag) => <span key={tag}>{tag}</span>)}</div>
             </div>

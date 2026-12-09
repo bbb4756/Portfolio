@@ -2,8 +2,10 @@ import Link from "next/link";
 import type { CaseStudyBlock, MediaItem, Project } from "@/lib/schema";
 import { DeviceShowcase, PlayableMedia } from "./MediaStage";
 import { MermaidDiagram } from "./MermaidDiagram";
+import { ContributionList } from "./ContributionList";
 
 export function BlockRenderer({ block, media, projects, projectSlug }: { block: CaseStudyBlock; media: MediaItem[]; projects: Project[]; projectSlug?: string }) {
+  if (block.type === "timeline" && projectSlug === "ondaji") return <ContributionList block={block} />;
   if (block.type === "text") return <section className={`case-block prose-block preset-${block.preset}`}><p className="eyebrow">Narrative</p>{block.title && <h2>{block.title}</h2>}<p>{block.body}</p>{block.emphasis && <strong>{block.emphasis}</strong>}</section>;
   if (block.type === "image" || block.type === "video") {
     const item = media.find((entry) => entry.id === block.mediaId);
