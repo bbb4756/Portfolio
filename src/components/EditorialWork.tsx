@@ -46,7 +46,9 @@ export function EditorialWork({ projects, media }: { projects: Project[]; media:
         <h2 id="selected-work-title"><span>Selected</span><span>Work</span></h2>
       </header>
       <div className="editorial-work-list" ref={listRef}>
-        {projects.map((project, index) => (
+        {projects.map((project, index) => {
+          const result = project.blocks.flatMap((block) => block.type === "timeline" ? block.items : []).find((item) => item.result?.summary)?.result;
+          return (
           <article className={`editorial-project editorial-project-${index + 1}`} data-editorial-project key={project.id}>
             <Link href={`/projects/${project.slug}`} className="editorial-project-media">
               <MediaStage project={project} media={media} restrained />
@@ -56,11 +58,12 @@ export function EditorialWork({ projects, media }: { projects: Project[]; media:
               <h3><Link href={`/projects/${project.slug}`}>{project.name}</Link></h3>
               {project.subtitle && <small>{project.subtitle}</small>}
               {project.role && <p className="editorial-project-role"><span>Role</span>{project.role}</p>}
+              {result?.summary && <div className="editorial-project-result"><p><strong>{result.summary} · 로컬 빌드 시간 약 {result.label.replace(/^[−-]/, "")} 단축</strong></p><p>{result.value}</p><small>{result.evidence}</small></div>}
               <p>{project.listDescription}</p>
               <div className="tag-list">{project.techStack.map((tag) => <span key={tag}>{tag}</span>)}</div>
             </div>
           </article>
-        ))}
+        );})}
       </div>
       <Link href="/projects" className="text-link">View all projects ↗</Link>
     </section>

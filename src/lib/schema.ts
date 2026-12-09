@@ -135,7 +135,7 @@ export const timelineBlockSchema = z.object({
     title: z.string(),
     body: z.string().default(""),
     group: z.string().optional(),
-    result: metricsBlockSchema.shape.items.unwrap().element.optional(),
+    result: metricsBlockSchema.shape.items.unwrap().element.extend({ summary: z.string().optional() }).optional(),
   })).default([]),
 });
 

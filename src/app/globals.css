@@ -91,6 +91,11 @@ img,video{display:block;max-width:100%}
 .editorial-project-copy>p{max-width:35rem;margin:22px 0 0;color:#d4d6ce;font-size:17px;line-height:1.7;word-break:keep-all;overflow-wrap:break-word}
 .editorial-project-copy>.editorial-project-role{display:flex;flex-direction:column;gap:6px;margin-top:22px;font-size:14px;color:var(--text)}
 .editorial-project-role>span{color:var(--muted);font:11px Anybody,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.editorial-project-result{margin-top:22px;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.editorial-project-result p{margin:0;font-size:17px;line-height:1.65;word-break:keep-all;overflow-wrap:break-word}
+.editorial-project-result strong{color:var(--accent);font-weight:500}
+.editorial-project-result p+p{margin-top:6px;font-family:Anybody,sans-serif;font-size:16px}
+.editorial-project-result small{margin-top:8px;color:#b8beb3;font-size:12px;line-height:1.65;white-space:pre-line}
 .editorial-project-copy .tag-list{margin-top:26px;gap:6px;color:var(--muted)}
 .editorial-project-copy .tag-list span{font-size:11px;padding:4px 8px;border-color:var(--line)}
 .editorial-project .media-stage{min-height:68vh;padding:42px 6vw;background:#0d0f0e;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -300,13 +305,14 @@ img,video{display:block;max-width:100%}
 }
 
 /* Phase 4.3 — editorial project detail experience */
-.contributions{display:grid;grid-template-columns:minmax(150px,1fr) minmax(0,3fr);gap:clamp(32px,5vw,80px)}
+.contributions{display:block}
 .contributions-heading .eyebrow{margin:0 0 14px}
 .contributions-heading h2{margin:0;font-size:32px;font-weight:500;line-height:1.3;letter-spacing:-.025em}
-.contributions-groups{min-width:0;max-width:960px}
+.contributions-heading{max-width:1080px;margin:0 auto 32px}
+.contributions-groups{min-width:0;max-width:1080px;margin:0 auto}
 .contributions ~ .related-block>a{word-break:keep-all;overflow-wrap:break-word;line-height:1.35}
-.contribution-group+ .contribution-group{margin-top:52px}
-.contribution-group>h3{margin:0;padding:0 0 20px;border-bottom:1px solid var(--line);font-size:17px;font-weight:500;line-height:1.6;color:#c4c9bd;word-break:keep-all}
+.contribution-group+ .contribution-group{margin-top:36px}
+.contribution-group>h3{margin:0;padding:0 0 18px;border-bottom:1px solid #62695c;font-size:20px;font-weight:600;line-height:1.5;color:var(--text);word-break:keep-all}
 .contribution-item{display:grid;grid-template-columns:32px minmax(0,1fr);column-gap:20px;padding:28px 0;border-bottom:1px solid var(--line)}
 .contribution-number{padding-top:7px;color:var(--muted);font:12px Anybody,sans-serif;letter-spacing:.04em}
 .contribution-copy{min-width:0}
@@ -321,11 +327,10 @@ img,video{display:block;max-width:100%}
 .contribution-result-numeric strong{font:580 clamp(32px,3vw,44px)/1.1 Anybody,sans-serif;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
 .contribution-result-numeric span{font:500 24px Anybody,sans-serif}
 @media(max-width:800px){
-  .contributions{display:block}
   .contributions-heading{margin-bottom:32px}
   .contributions-heading h2{font-size:28px}
-  .contribution-group>h3{font-size:16px;padding-bottom:16px}
-  .contribution-group+ .contribution-group{margin-top:36px}
+  .contribution-group>h3{font-size:19px;padding-bottom:16px}
+  .contribution-group+ .contribution-group{margin-top:32px}
   .contribution-item{grid-template-columns:22px minmax(0,1fr);gap:12px;padding:24px 0}
   .contribution-copy h4{font-size:22px;line-height:1.45}
   .contribution-copy>p{font-size:16px;line-height:1.72}
