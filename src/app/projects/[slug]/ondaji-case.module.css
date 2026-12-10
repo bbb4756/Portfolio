@@ -38,6 +38,13 @@
 .ondajiCase :global(.case-feature-3 .case-category), .ondajiCase :global(.case-feature-3 h3) { grid-column: 1/-1; }
 .ondajiCase :global(.case-feature-3 ul) { grid-column: 2; grid-row: 3/6; }
 .ondajiCase :global(.case-feature-3 .case-verification), .ondajiCase :global(.case-feature-3 small) { grid-column: 1; }
+.ondajiCase :global(.case-evidence) { grid-column: 1/-1; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 32px; align-items: start; margin-top: 12px; }
+.ondajiCase :global(.case-evidence figure) { min-width: 0; margin: 0; }
+.ondajiCase :global(.case-evidence-portrait) { width: min(100%,290px); justify-self: center; }
+.ondajiCase :global(.case-evidence img), .ondajiCase :global(.case-evidence video) { display: block; width: 100%; height: auto; object-fit: contain; }
+.ondajiCase :global(.case-evidence figcaption) { margin-top: 16px; }
+.ondajiCase :global(.case-evidence-original) { display: block; width: fit-content; padding: 8px 0; color: var(--foreground); text-decoration: underline; text-underline-offset: 4px; }
+.ondajiCase :global(.case-evidence a:focus-visible), .ondajiCase :global(.case-evidence video:focus-visible) { outline: 2px solid var(--accent); outline-offset: 5px; }
 .ondajiCase :global(.case-highlight) { padding: 36px 0; border-top: 1px solid var(--line); }
 .ondajiCase :global(.case-highlight:first-child) { padding-top: 28px; }
 .ondajiCase :global(.case-map-comparison) { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; margin: 28px 0; }
@@ -88,6 +95,7 @@
   .ondajiCase :global(.case-responsibilities), .ondajiCase :global(.case-additional-grid) { grid-template-columns: 1fr; gap: 26px; }
   .ondajiCase :global(.case-responsibilities h3) { font-size: 20px; }
   .ondajiCase :global(.case-feature-3 .case-feature-copy) { display: block; }
+  .ondajiCase :global(.case-evidence) { grid-template-columns: 1fr; gap: 28px; }
   .ondajiCase :global(.case-feature-media .block-device) { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 26px 14px; }
   .ondajiCase :global(.case-feature-media .block-device .phone) { width: min(100%,174px); }
   .ondajiCase :global(.case-feature-media .phone:nth-child(3)) { grid-column: 1/-1; }
