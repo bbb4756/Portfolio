@@ -11,4 +11,3 @@ export const ondajiPreviewContent = z.object({
   features: z.array(article), highlights: z.array(article), additional: z.array(article),
   evidence: z.record(z.string(), evidence), buildConditions: z.string(), mapNotionUrl: z.string().url().nullable(),
 }).parse(source);
-export const ondajiPendingCase = { slug: "sentry-jira-slack-automation", title: source.highlights[1].title };
