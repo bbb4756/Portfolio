@@ -18,10 +18,9 @@
       "platform":"Mobile / Search",
       "block":{"id":"ondaji-search","type":"technical-decision","preset":"decision-record","title":"지역·장소·계정 통합 지도 검색","context":"검색 결과에 따라 지도·목록·바텀시트를 전환해 지역과 장소, 계정을 탐색하는 기능입니다.","options":["검색 시점의 좌표 Snapshot을 사용해 위치 갱신으로 검색 상태가 초기화되지 않도록 처리.","연속 최근 검색 삭제가 실패하면 해당 항목만 현재 캐시에 Rollback."],"decision":"빌드·타입·FSD 검사와 검색 유형별 동작 영상을 확인했습니다.","rationale":"최종 전체 E2E 통과 범위의 검증은 아닙니다."},
       "mediaBlockId":"c3b810ac-312b-4496-82f9-53b012603ec1",
-      "mediaCaption":"기존 공개 서비스 화면: 내 위치 지도·동네 설정 안내·로컬 프로필. 아래에는 운영 웹에서 직접 촬영한 검색 흐름을 함께 배치했습니다.",
+      "mediaCaption":"기존 공개 서비스의 지도·동네 설정·로컬 프로필 화면. 아래 영상은 직접 촬영한 지역명 검색 흐름입니다.",
       "evidence":[
-        {"id":"public-place-search","type":"video","src":"/media/ondaji-evidence/public-place-search.mp4","poster":"/media/ondaji-evidence/public-place-search-poster.png","width":430,"height":936,"alt":"운영 웹의 제주공항 검색 결과에서 제주국제공항을 선택하고 지도 위치가 전환되는 무음 영상","caption":"운영 웹 실촬영: 제주공항 검색 결과 → 제주국제공항 선택 → 지도 전환. 공개 장소를 조회한 화면이며 앱 전용 기능의 검증을 의미하지 않습니다."},
-        {"id":"public-region-search","type":"image","src":"/media/ondaji-evidence/public-region-search.png","width":430,"height":935,"alt":"운영 웹에서 제주 지역명을 검색한 지도와 행정구역 후보 목록","caption":"운영 웹 실촬영: 지역명 검색 결과와 지도·목록 연동. 개인 검색 이력과 현재 위치가 포함되지 않도록 검색 영역만 촬영했습니다."}
+        {"id":"recorded-region-search","type":"video","src":"/media/ondaji-evidence/recorded-region-search.mp4","poster":"/media/ondaji-evidence/recorded-region-search-poster.png","width":392,"height":856,"alt":"지역명 강남 검색 후보에서 대치동을 선택하고 지도와 기관 목록이 전환되는 무음 영상","caption":"직접 촬영: 지역명 검색 → 대치동 선택 → 지도 이동과 기관 목록 확인."}
       ]
     },
     {
@@ -29,19 +28,17 @@
       "block":{"id":"ondaji-document-verification","type":"technical-decision","preset":"decision-record","title":"기업·관공서 증빙서류 비동기 검증","context":"증빙서류를 첨부하고 서버 판독 결과를 입력 정보와 대조한 뒤 제출하는 흐름입니다.","options":["generation·입력 revision·첨부파일 동일성·검증 토큰을 함께 확인해 응답 역전과 오래된 검증 결과 사용을 차단.","재심사 화면의 비동기 조회와 편집 중 첨부 상태가 충돌하지 않도록 처리."],"decision":"오프라인 회귀 검사 90건과 개발 환경의 테스트용 판독 응답으로 가입·심사 신청 흐름을 확인했습니다.","rationale":"실제 AI 판독 품질과 재심사 최종 저장 검증을 완료한 범위는 아닙니다. 모델·서버 대조 알고리즘은 백엔드 담당입니다."},
       "steps":["첨부","서버 판독","입력 정보 대조","제출"],
       "evidence":[
-        {"id":"document-replace-delete","type":"video","src":"/media/ondaji-evidence/document-replace-delete.mp4","poster":"/media/ondaji-evidence/document-replace-delete-poster.png","width":392,"height":726,"alt":"가상 사업자등록증 A와 B를 첨부·교체·삭제하며 입력값과 다음 버튼 상태를 확인하는 무음 영상","caption":"가상 서류·테스트 API 응답으로 자동 입력, 파일 교체·삭제를 검증한 영상입니다. 모바일 Chrome 0.5배속 녹화이며 실제 AI 판독 품질 검증이 아닙니다."},
-        {"id":"document-dev-response","type":"image","src":"/media/ondaji-evidence/document-dev-response.png","width":430,"height":800,"alt":"테스트기업·테스트대표 등 개발용 판독 응답이 입력 폼에 반영된 화면","caption":"개발 환경의 고정 판독 응답이 입력 폼에 반영된 화면입니다. 실제 사업자 서류나 운영 회원정보를 사용하지 않았습니다."}
+        {"id":"recorded-document-autofill","type":"video","src":"/media/ondaji-evidence/recorded-document-autofill.mp4","poster":"/media/ondaji-evidence/recorded-document-autofill-poster.png","width":378,"height":820,"alt":"증빙서류 첨부 후 처리 중 상태에서 정보가 자동 입력되고 다음 버튼이 활성화되는 무음 영상. 테스트 입력값은 블러 처리","caption":"서류 첨부 → 처리 중 → 정보 자동 입력. 테스트 값은 블러 처리했으며 파일 선택 구간을 편집한 영상입니다. 실제 판독 시간 측정 자료는 아닙니다."}
       ]
     },
     {
       "platform":"Desktop / Backoffice",
-      "block":{"id":"ondaji-page-editor","type":"technical-decision","preset":"decision-record","title":"Quill 기능 확장 · 링크 등록과 미리보기","context":"기존 공용 Quill 에디터에 구분선·더보기 버튼과 영역을 구현했습니다. 별도 후속 작업에서는 링크 등록 모달의 제목·썸네일 조회와 모달 내 영상 재생을 개발했습니다.","options":["구분선 삽입과 더보기 경계를 구현하고, 문서당 더보기 1개 제한 및 위·아래 본문 분리를 처리.","더보기 영역의 드래그·키보드 이동, 이동 취소·Undo/Redo와 중복 붙여넣기 처리를 구현.","링크 등록·미리보기(PR #454): 공개 링크의 제목·대표 이미지 조회, 영상 썸네일과 모달 내 재생, 본문 링크 삽입. 앱·PC 관리자 미리보기 연동·배치 보정은 PR #457·#461의 별도 후속 작업입니다."],"decision":"PR #452의 구현 기록과 핫픽스 테스트 관리자의 저장 전 샘플에서 구분선·더보기 삽입, 위치 이동·Undo/Redo 및 앱·PC 미리보기를 확인했습니다.","rationale":"이번 촬영에서는 등록·저장·업로드를 실행하지 않았습니다. 사용자 페이지의 보안 인가 검증이나 기존 공용 에디터 전체 기능 개발을 의미하지 않습니다."},
+      "block":{"id":"ondaji-page-editor","type":"technical-decision","preset":"decision-record","title":"Quill 기능 확장 · 링크 등록과 미리보기","context":"기존 공용 Quill 에디터에 구분선·더보기 버튼과 영역을 구현했습니다. 별도 후속 작업에서는 링크 등록 모달의 제목·썸네일 조회와 모달 내 영상 재생을 개발했습니다.","options":["구분선 삽입과 더보기 경계를 구현하고, 문서당 더보기 1개 제한 및 위·아래 본문 분리를 처리.","더보기 영역의 드래그·키보드 이동, 이동 취소·Undo/Redo와 중복 붙여넣기 처리를 구현.","링크 등록·미리보기(PR #454): 공개 링크의 제목·대표 이미지 조회, 영상 썸네일과 모달 내 재생, 본문 링크 삽입. 앱·PC 관리자 미리보기 연동·배치 보정은 PR #457·#461의 별도 후속 작업입니다."],"decision":"PR #452·#454의 구현 기록과 테스트 관리자 촬영본에서 구분선·더보기 편집, 링크 제목·썸네일 조회와 모달 내 영상 재생을 확인했습니다. 앱·PC 미리보기는 별도 후속 구현입니다.","rationale":"촬영본은 기능의 화면 동작을 보여주는 자료이며 저장·권한 인가 전체를 검증한 것은 아닙니다. 기존 공용 에디터 전체 기능 개발을 의미하지 않습니다."},
       "evidence":[
-        {"id":"editor-boundary-motion","type":"video","src":"/media/ondaji-evidence/editor-boundary-motion.mp4","poster":"/media/ondaji-evidence/editor-boundary-clean.png","width":1390,"height":246,"alt":"핫픽스 테스트 관리자의 저장 전 샘플에서 더보기 경계를 키보드로 이동하고 Undo·Redo하는 무음 영상","caption":"직접 구현한 더보기 경계의 키보드 이동 → Undo → Redo. 테스트 관리자의 저장 전 샘플이며 기존 글은 변경하지 않았습니다."},
-        {"id":"editor-divider-readmore","type":"video","src":"/media/ondaji-evidence/editor-insert.mp4","poster":"/media/ondaji-evidence/editor-insert-poster.png","width":1390,"height":246,"alt":"핫픽스 테스트 관리자의 기존 에디터에서 구분선과 더보기 영역을 삽입하는 무음 영상","caption":"직접 구현한 구분선 삽입 → 더보기 영역 삽입. 저장 전 샘플에서 촬영했으며 내부 주소·계정 영역은 촬영 범위에서 제외했습니다."},
-        {"id":"editor-link-preview","type":"video","src":"/media/ondaji-evidence/editor-link-preview.mp4","poster":"/media/ondaji-evidence/editor-link-thumbnail.png","width":560,"height":400,"alt":"링크 추가 모달에서 공개 영상의 제목·썸네일을 확인하고 같은 자리에서 재생하는 무음 촬영 영상","caption":"링크 등록·미리보기 구현(PR #454): 제목·썸네일 조회 후 모달 안에서 영상 재생. 공개 샘플 Big Buck Bunny(Blender Foundation)를 사용한 테스트 화면이며 서버 저장은 하지 않았습니다."},
-        {"id":"editor-app-preview","type":"image","src":"/media/ondaji-evidence/editor-app-preview.png","width":600,"height":847,"alt":"저장 전 샘플 본문의 앱 관리자 미리보기","caption":"별도 후속 기여: 앱 미리보기 연동(PR #457). 실제 앱 실행 화면이 아닌 관리자 미리보기입니다."},
-        {"id":"editor-pc-preview","type":"image","src":"/media/ondaji-evidence/editor-pc-preview.png","width":960,"height":751,"alt":"저장 전 샘플 본문의 PC 관리자 미리보기","caption":"별도 후속 기여: PC 미리보기 배치 보정(PR #461). 등록·저장 없이 확인한 관리자 미리보기입니다."}
+        {"id":"recorded-editor-divider-more","type":"video","src":"/media/ondaji-evidence/recorded-editor-divider-more.mp4","poster":"/media/ondaji-evidence/recorded-editor-divider-more-poster.png","width":1390,"height":700,"alt":"테스트 관리자에서 기존 Quill 에디터의 구분선과 더보기 경계를 편집하는 무음 영상","caption":"기존 Quill 확장: 구분선·더보기 경계 편집. 직접 촬영한 테스트 관리자 화면입니다."},
+        {"id":"recorded-link-preview","type":"video","src":"/media/ondaji-evidence/recorded-link-preview.mp4","poster":"/media/ondaji-evidence/recorded-link-preview-poster.png","width":1390,"height":700,"alt":"링크 등록 모달에서 URL 입력 후 제목과 썸네일을 확인하고 영상을 재생한 뒤 본문에 추가하는 무음 영상","caption":"링크 등록 모달: URL 입력 → 제목·썸네일 확인 → 모달 내 영상 재생 → 본문 추가."},
+        {"id":"recorded-app-preview","type":"image","src":"/media/ondaji-evidence/recorded-app-preview.png","width":604,"height":830,"alt":"샘플 본문의 관리자 앱 미리보기 실제 촬영 프레임","caption":"별도 후속 기여: 앱 미리보기 연동(PR #457). 실제 앱 실행 화면이 아닌 관리자 미리보기입니다."},
+        {"id":"recorded-pc-preview","type":"image","src":"/media/ondaji-evidence/recorded-pc-preview.png","width":964,"height":756,"alt":"샘플 본문의 관리자 PC 미리보기 실제 촬영 프레임","caption":"별도 후속 기여: PC 미리보기 배치 보정(PR #461). 사용자 화면 규격에 맞춘 관리자 미리보기입니다."}
       ]
     }
   ],
