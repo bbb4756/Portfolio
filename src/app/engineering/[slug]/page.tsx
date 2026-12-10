@@ -1,3 +1,5 @@
+import { getOndajiEngineeringCase } from "@/lib/preview/ondaji-engineering";
+import { OndajiEngineeringCaseStudy } from "@/components/OndajiEngineeringCaseStudy";
 import { ondajiCaseLinks } from "@/lib/preview/ondaji-case-links";
 import pendingStyles from "./preview-pending.module.css";
 import type { Metadata } from "next";
@@ -11,8 +13,10 @@ import { MermaidDiagram } from "@/components/MermaidDiagram";
 import { getMedia, getPublishedEngineeringCases, getPublishedProjects } from "@/lib/content";
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
-  const cases = await getPublishedEngineeringCases();
   const { slug } = await params;
+  const previewArticle = getOndajiEngineeringCase(slug);
+  if (previewArticle) return { title: `${previewArticle.title} — Engineering Case`, description: previewArticle.summary };
+  const cases = await getPublishedEngineeringCases();
   const item = cases.find((entry) => entry.slug === slug);
   const pending = process.env.CMS_ENVIRONMENT === "preview" ? Object.values(ondajiCaseLinks).find(entry => entry.slug === slug) : undefined;
   if (!item && pending) return { title: `${pending.title} — Engineering Case`, description: "상세 내용 준비 중" };
@@ -20,8 +24,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 }
 
 export default async function EngineeringDetail({ params }: { params: Promise<{ slug: string }> }) {
-  const [cases, projects, media] = await Promise.all([getPublishedEngineeringCases(), getPublishedProjects(), getMedia()]);
   const { slug } = await params;
+  const previewArticle = getOndajiEngineeringCase(slug);
+  if (previewArticle) return <OndajiEngineeringCaseStudy article={previewArticle} />;
+  const [cases, projects, media] = await Promise.all([getPublishedEngineeringCases(), getPublishedProjects(), getMedia()]);
   const index = cases.findIndex((entry) => entry.slug === slug);
   const item = cases[index];
   const pending = process.env.CMS_ENVIRONMENT === "preview" ? Object.values(ondajiCaseLinks).find(entry => entry.slug === slug) : undefined;

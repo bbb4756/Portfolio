@@ -1,7 +1,8 @@
+import { getOndajiEngineeringCase } from "./ondaji-engineering";
 import type { EngineeringCase } from "../schema";
 import { ondajiPreviewContent as content } from "./ondaji-detail";
 
-// These presentation-only placeholders are served exclusively in Preview.
+// Preview-only case presentation; CMS records remain unchanged.
 export const ondajiCaseLinks = {
   sentry: { caseId: "", slug: "sentry-jira-slack-automation", ...content.highlights[1] },
   migration: { caseId: "next-react-upgrade", slug: "next-react-major-migration", ...content.highlights[2] },
@@ -17,5 +18,6 @@ export function resolveOndajiCase(key: OndajiCaseKey, cases: EngineeringCase[]) 
   const existing = cases.find(item => item.status === "published" && (
     item.id === entry.caseId || item.slug === entry.slug
   ));
-  return { href: `/engineering/${existing?.slug || entry.slug}`, pending: !existing };
+  const completedPreview = getOndajiEngineeringCase(entry.slug);
+  return { href: `/engineering/${completedPreview ? entry.slug : existing?.slug || entry.slug}`, pending: !existing && !completedPreview };
 }
