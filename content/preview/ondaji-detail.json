@@ -187,5 +187,5 @@
     }
   },
   "buildConditions": "Apple M3 Pro · 캐시 없는 로컬 프로덕션 빌드 · 변경 전·후 각 2회 평균. Next.js 버전 변경과 Turbopack 전환을 함께 적용한 로컬 빌드 비교입니다.",
-  "mapNotionUrl": null
+  "mapNotionUrl": "https://app.notion.com/p/4085fbe8514a81218113dfe59d8b262e?source=copy_link"
 }

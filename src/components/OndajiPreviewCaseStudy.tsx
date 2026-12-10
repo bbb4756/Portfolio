@@ -50,7 +50,7 @@ export function OndajiPreviewCaseStudy({ cases }: { project: Project; media: Med
         <header><span className="case-category">0{i + 1} / {item.tech}</span><h3>{item.title}</h3></header>
         <div className="case-highlight-body">{paragraphs(item.paragraphs)}
           {i === 2 && <figure className="case-build-chart"><div><span>전환 전</span><strong>140초</strong></div><div><span>Next.js 16 · Turbopack 전환 후</span><strong>69초 <small>약 51% 단축</small></strong></div><figcaption>{content.buildConditions}</figcaption></figure>}
-          {i === 0 ? <div className="case-detail-action"><span className="case-pending-label">트러블슈팅 문서 · 공개 링크 확인 중</span></div> : technicalLink(i === 1 ? "sentry" : "migration")}
+          {i === 0 ? <div className="case-detail-action">{content.mapNotionUrl ? <a className="case-detail-link" href={content.mapNotionUrl} target="_blank" rel="noopener noreferrer" aria-label={`${item.title} — 트러블슈팅 상세 보기 · 새 탭`}>트러블슈팅 상세 보기 <span aria-hidden="true">↗</span></a> : <span className="case-pending-label">트러블슈팅 문서 · 공개 링크 확인 중</span>}</div> : technicalLink(i === 1 ? "sentry" : "migration")}
         </div>
       </article>)}
     </EditorialCaseSection>
