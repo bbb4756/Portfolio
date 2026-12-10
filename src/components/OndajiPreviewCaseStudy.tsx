@@ -26,12 +26,12 @@ export function OndajiPreviewCaseStudy({ project, media, cases }: { project: Pro
         const mediaBlock = project.blocks.find((block) => block.id === feature.mediaBlockId && block.type === "device-showcase");
         return <article className={`case-feature case-feature-${index + 1}`} key={feature.block.id}>
           <div className="case-feature-copy"><p className="case-category">{feature.platform}</p><h3>{feature.block.title}</h3><p>{feature.block.context}</p><ul>{feature.block.options.map((option) => <li key={option}>{option}</li>)}</ul><p className="case-verification"><strong>검증 범위</strong>{feature.block.decision}</p><small>{feature.block.rationale}</small></div>
-          {mediaBlock?.type === "device-showcase" && <figure className="case-feature-media"><DeviceShowcase mediaIds={mediaBlock.mediaIds} media={media} preset={mediaBlock.preset} /><figcaption>{feature.mediaCaption}</figcaption></figure>}
           {feature.steps && <ol className="case-document-flow" aria-label="증빙서류 검증 흐름">{feature.steps.map((step, i) => <li key={step}><span>{String(i + 1).padStart(2, "0")}</span>{step}</li>)}</ol>}
           {feature.evidence && <div className="case-evidence" aria-label={`${feature.block.title} 구현 검증 자료`}>{feature.evidence.map((item) => <figure key={item.id} className={item.width < item.height ? "case-evidence-portrait" : "case-evidence-landscape"}>
             {item.type === "video" ? <video width={item.width} height={item.height} poster={item.poster} controls playsInline preload="none" aria-label={item.alt} aria-describedby={`${item.id}-caption`}><source src={item.src} type="video/mp4" /><a href={item.src}>검증 영상 열기</a></video> : <a href={item.src} target="_blank" rel="noopener noreferrer" aria-label={`${item.alt} — 원본 이미지 새 탭에서 보기`}><Image src={item.src} width={item.width} height={item.height} alt={item.alt} unoptimized /></a>}
             <figcaption id={`${item.id}-caption`}>{item.caption}{item.type === "image" && <a className="case-evidence-original" href={item.src} target="_blank" rel="noopener noreferrer">원본 이미지 보기 ↗</a>}</figcaption>
           </figure>)}</div>}
+          {mediaBlock?.type === "device-showcase" && <figure className="case-feature-media"><DeviceShowcase mediaIds={mediaBlock.mediaIds} media={media} preset={mediaBlock.preset} /><figcaption>{feature.mediaCaption}</figcaption></figure>}
         </article>;
       })}</div>
     </EditorialCaseSection>
