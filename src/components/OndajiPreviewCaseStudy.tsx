@@ -2,8 +2,10 @@ import Link from "next/link";
 import Image from "next/image";
 import type { EngineeringCase, MediaItem, Project } from "@/lib/schema";
 import { ondajiPreviewContent as content } from "@/lib/preview/ondaji-detail";
-import { resolveOndajiCase, type OndajiCaseKey } from "@/lib/preview/ondaji-case-links";
+import { ondajiCaseLinks, resolveOndajiCase, type OndajiCaseKey } from "@/lib/preview/ondaji-case-links";
 import { EditorialCaseSection } from "./EditorialCaseSection";
+
+const additionalCaseKeys = ["renovate", "query", "fsd", "harness"] as const;
 
 function Evidence({ id }: { id: string }) {
   const item = content.evidence[id];
@@ -53,7 +55,7 @@ export function OndajiPreviewCaseStudy({ cases }: { project: Project; media: Med
       </article>)}
     </EditorialCaseSection>
     <EditorialCaseSection number="05" label="Additional Contributions" title="추가 개발 기여">
-      <div className="case-additional-list">{content.additional.map((item, i) => <article key={item.title}><header><span className="case-category">0{i + 1} / {item.tech}</span><h3>{item.title}</h3></header><div className="case-additional-body">{paragraphs(item.paragraphs)}{technicalLink((["renovate", "query", "fsd", "harness"] as const)[i])}</div></article>)}</div>
+      <div className="case-additional-list">{content.additional.map((item, i) => <article key={item.title}><header><span className="case-category">0{i + 1} / {ondajiCaseLinks[additionalCaseKeys[i]].category}</span><h3>{item.title}</h3><span className="case-additional-stack">{item.tech}</span></header><div className="case-additional-body">{paragraphs(item.paragraphs)}{technicalLink(additionalCaseKeys[i])}</div></article>)}</div>
     </EditorialCaseSection>
   </>;
 }

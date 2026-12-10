@@ -60,6 +60,7 @@
 .ondajiCase :global(.case-additional-body > p:first-child) { color:var(--foreground); font-size:18px; font-weight:500; margin-bottom:18px; }
 .ondajiCase :global(.case-additional-list .case-category) { font-size:12px; color:#b7beb1; }
 .ondajiCase :global(.case-additional-list h3) { font-size:24px; font-weight:550; }
+.ondajiCase :global(.case-additional-stack) { display:block; margin-top:14px; color:#b7beb1; font-size:12px; line-height:1.8; word-break:keep-all; }
 .ondajiCase :global(.case-detail-action) { display:flex; align-items:center; flex-wrap:wrap; gap:6px 18px; margin-top:20px; }
 .ondajiCase :global(.case-detail-link) { display:inline-flex; align-items:center; min-height:44px; gap:16px; padding:10px 0; font-size:14px; line-height:1.6; border-bottom:1px solid #737c69; transition:color 160ms,border-color 160ms; }
 .ondajiCase :global(.case-detail-link:hover) { color:var(--accent); border-color:var(--accent); }
