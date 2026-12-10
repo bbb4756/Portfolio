@@ -1,3 +1,4 @@
+import { ondajiPendingCase } from "@/lib/preview/ondaji-detail";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -20,6 +21,7 @@ export default async function EngineeringDetail({ params }: { params: Promise<{ 
   const { slug } = await params;
   const index = cases.findIndex((entry) => entry.slug === slug);
   const item = cases[index];
+  if (!item && process.env.CMS_ENVIRONMENT === "preview" && slug === ondajiPendingCase.slug) return <><SiteHeader /><main id="main" className="engineering-page engineering-detail"><header className="engineering-case-hero"><p className="eyebrow">Engineering Case</p><h1>{ondajiPendingCase.title}</h1><p>상세 내용 준비 중</p><Link href="/projects/ondaji">온닫이 프로젝트로 돌아가기 ↗</Link></header></main></>;
   if (!item) notFound();
   const previous = cases[(index - 1 + cases.length) % cases.length];
   const next = cases[(index + 1) % cases.length];

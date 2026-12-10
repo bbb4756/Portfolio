@@ -1,82 +1,191 @@
 {
-  "source": "ondaji_portfolio_codex_implementation_spec.md",
+  "source": "온닫이_전체_원고_통합본_2026-12-10.txt",
   "hero": {
     "role": "Frontend Engineer · Web / Hybrid App / Backoffice",
-    "techStack": ["Next.js", "React Native", "TypeScript", "TanStack Query", "Sentry"]
+    "techStack": [
+      "Next.js",
+      "React Native",
+      "TypeScript",
+      "TanStack Query",
+      "Sentry"
+    ],
+    "period": "2025.04 — 현재",
+    "subtitle": "동네 콘텐츠와 장소, 사람을 연결하는 위치 기반 로컬 커뮤니티",
+    "body": "Next.js 기반 사용자 서비스와 React Native 하이브리드 앱을 개발했습니다. 웹·네이티브 연동과 복잡한 사용자 인터랙션을 구현하고, 플랫폼별 렌더링 문제와 운영 오류 대응 과정을 개선했습니다."
   },
   "overview": {
-    "intro": {"id":"ondaji-overview","type":"text","preset":"prose","title":"동네를 중심으로 연결되는 로컬 커뮤니티","body":"사용자가 자신의 동네를 설정하고, 주변 지역의 콘텐츠와 로컬박스를 탐색하며 지역 기반 활동에 참여하는 서비스입니다.","emphasis":""},
-    "flow": {"id":"ondaji-flow","type":"callout","preset":"note","title":"Core User Flow","body":"동네 설정 → 콘텐츠·지도 탐색 → 로컬 프로필 및 콘텐츠 이용"},
-    "responsibilities": {"id":"ondaji-responsibilities","type":"timeline","preset":"horizontal","items":[
-      {"period":"01","title":"Web & Hybrid App","body":"Next.js 사용자 서비스 개발, React Native 연동, Android·iOS 플랫폼별 기능 대응."},
-      {"period":"02","title":"Backoffice","body":"관리자 콘텐츠 관리 및 추천 알고리즘 설정 기능 개발."},
-      {"period":"03","title":"Engineering","body":"운영 오류 대응 자동화, 프레임워크 마이그레이션, 서버 상태 관리·개발 프로세스 개선."}
-    ]}
+    "title": "동네를 중심으로 이어지는 탐색 경험",
+    "body": "사용자는 활동 동네를 설정하고 주변 콘텐츠·장소·로컬 프로필을 탐색합니다. 저는 사용자 웹·하이브리드 앱과 관리자 화면에서 핵심 기능, 플랫폼별 동작, 운영 개선 작업을 담당했습니다.",
+    "flow": [
+      "동네 설정",
+      "콘텐츠·지도 탐색",
+      "로컬 프로필·콘텐츠 이용"
+    ],
+    "responsibilities": [
+      {
+        "title": "Web & Hybrid App",
+        "body": "사용자 화면, Web–Native Bridge 연동, Android·iOS 동작 대응"
+      },
+      {
+        "title": "Backoffice",
+        "body": "콘텐츠 편집·미리보기와 운영 도구 구현"
+      },
+      {
+        "title": "Engineering",
+        "body": "지도 렌더링, 상태 관리, 프레임워크 전환, 오류 대응 자동화"
+      }
+    ]
   },
   "features": [
     {
-      "platform":"Mobile / Search",
-      "block":{"id":"ondaji-search","type":"technical-decision","preset":"decision-record","title":"지역·장소·계정 통합 지도 검색","context":"검색 결과에 따라 지도·목록·바텀시트를 전환해 지역과 장소, 계정을 탐색하는 기능입니다.","options":["검색 시점의 좌표 Snapshot을 사용해 위치 갱신으로 검색 상태가 초기화되지 않도록 처리.","연속 최근 검색 삭제가 실패하면 해당 항목만 현재 캐시에 Rollback."]},
-      "mediaBlockId":"c3b810ac-312b-4496-82f9-53b012603ec1",
-      "mediaCaption":"지도·동네 설정·로컬 프로필 화면",
-      "evidence":[
-        {"id":"recorded-region-search","type":"video","src":"/media/ondaji-evidence/recorded-region-search.mp4","poster":"/media/ondaji-evidence/recorded-region-search-poster.png","width":392,"height":856,"alt":"지역명 강남 검색 후보에서 대치동을 선택하고 지도와 기관 목록이 전환되는 무음 영상","caption":"지역명 검색 → 지역 선택 → 지도 이동과 기관 목록 확인"}
+      "title": "Web–Native Bridge 기반 권한 및 미디어 연동",
+      "tech": "Next.js · React Native · TypeScript",
+      "paragraphs": [
+        "WebView에서 카메라·사진·위치 기능을 사용할 수 있도록 기존 Web–Native Bridge를 연동했습니다. React Native에서 OS 권한을 확인하고 요청하도록 연결했으며, 권한이 차단된 경우 앱 설정에서 변경할 수 있도록 했습니다."
       ]
     },
     {
-      "platform":"Mobile / Verification",
-      "block":{"id":"ondaji-document-verification","type":"technical-decision","preset":"decision-record","title":"기업·관공서 증빙서류 비동기 검증","context":"서류 판독·정보 대조 API를 React Hook Form에 연결해 기업·관공서의 가입·재심사 폼 입력과 단계별 진행 조건을 구현했습니다.","options":["generation·입력 revision·첨부파일 동일성·검증 토큰을 함께 확인해 응답 역전과 오래된 검증 결과 사용을 차단.","재심사 화면의 비동기 조회와 편집 중 첨부 상태가 충돌하지 않도록 처리."]},
-      "steps":["첨부","서버 판독","입력 정보 대조","제출"],
-      "evidence":[
-        {"id":"recorded-document-autofill","type":"video","src":"/media/ondaji-evidence/recorded-document-autofill.mp4","poster":"/media/ondaji-evidence/recorded-document-autofill-poster.png","width":378,"height":820,"alt":"증빙서류 첨부 후 서버 응답으로 정보가 자동 입력되고 다음 버튼이 활성화되는 동작 영상. 테스트 데이터는 블러 처리.","caption":"증빙서류 첨부 → 정보 자동 입력 · 테스트 데이터(블러 처리) · 편집 영상"}
+      "title": "지역·장소·계정 통합 지도 검색",
+      "tech": "Next.js · Naver Maps · TanStack Query",
+      "paragraphs": [
+        "지역·장소·계정 검색 결과를 지도·목록·바텀시트에 표시하는 통합 검색을 개발했습니다. 검색 중 현재 위치가 갱신되더라도 결과가 바뀌지 않도록 요청 시점의 좌표를 별도로 저장해 사용했습니다."
       ]
     },
     {
-      "platform":"Desktop / Backoffice",
-      "block":{"id":"ondaji-page-editor","type":"technical-decision","preset":"decision-record","title":"Quill 기능 확장 · 링크 등록과 미리보기","context":"기존 공용 Quill 에디터에 구분선·더보기 버튼과 영역을 추가했습니다. 링크 등록 모달의 제목·썸네일 조회와 영상 재생, 앱·PC 콘텐츠 미리보기도 구현했습니다.","options":["구분선 삽입과 더보기 경계를 구현하고, 문서당 더보기 1개 제한 및 위·아래 본문 분리를 처리.","더보기 영역의 드래그·키보드 이동, 이동 취소·Undo/Redo와 중복 붙여넣기 처리를 구현.","공개 링크의 제목·대표 이미지 조회, 영상 썸네일·모달 내 재생과 본문 링크 삽입을 구현하고 앱·PC 미리보기에 연동."]},
-      "evidence":[
-        {"id":"recorded-editor-divider-more","type":"video","src":"/media/ondaji-evidence/recorded-editor-divider-more.mp4","poster":"/media/ondaji-evidence/recorded-editor-divider-more-poster.png","width":1390,"height":700,"alt":"관리자 콘텐츠 에디터에서 구분선과 더보기 영역을 편집하는 동작 영상","caption":"구분선 삽입과 더보기 영역 편집 · 관리자"},
-        {"id":"recorded-link-preview","type":"video","src":"/media/ondaji-evidence/recorded-link-preview.mp4","poster":"/media/ondaji-evidence/recorded-link-preview-poster.png","width":1390,"height":700,"alt":"링크 등록 모달에서 URL 입력 후 제목과 썸네일을 확인하고 영상을 재생한 뒤 본문에 추가하는 무음 영상","caption":"URL 등록 → 제목·썸네일 확인 → 모달 내 영상 재생 → 본문 추가"},
-        {"id":"recorded-app-preview","type":"image","src":"/media/ondaji-evidence/recorded-app-preview.png","width":604,"height":830,"alt":"관리자 콘텐츠의 앱 화면 미리보기","caption":"앱 화면 미리보기 · 관리자"},
-        {"id":"recorded-pc-preview","type":"image","src":"/media/ondaji-evidence/recorded-pc-preview.png","width":964,"height":756,"alt":"관리자 콘텐츠의 PC 화면 미리보기","caption":"PC 화면 미리보기 · 관리자"}
+      "title": "커스텀 페이지 제작·관리 백오피스 개발",
+      "tech": "Next.js · TypeScript · Quill",
+      "paragraphs": [
+        "운영자가 커스텀 페이지를 직접 생성·수정·삭제할 수 있는 관리자 화면을 개발했습니다.",
+        "기존 Quill 에디터를 확장해 구분선과 ‘더보기’ 기능을 추가하고, 본문 분리 저장, 링크 등록, 앱·PC 미리보기, 공유 URL 및 QR 이미지 저장 기능을 구현했습니다."
       ]
     }
   ],
-  "highlights": {
-    "map": {
-      "caseId":"map-sdk",
-      "intro":{"id":"ondaji-map-highlight","type":"text","preset":"prose","title":"Android WebView 지도 플리커","body":"Android WebView에서 panTo로 지도를 이동할 때 반복되는 플리커를 분석했습니다.\n\nsetCenter 기반 requestAnimationFrame 감속 이동, Polygon 갱신 최소화와 CSS 레이어 보정을 적용해 하드웨어 가속을 유지하면서 플리커를 제거했습니다.","emphasis":""},
-      "visual":{"id":"ondaji-map-decision","type":"problem-solution","preset":"split","problem":"panTo 이동 중 반복 플리커","solution":"setCenter + requestAnimationFrame\nHardware Acceleration 유지"}
+  "highlights": [
+    {
+      "title": "Android WebView 지도 플리커 트러블슈팅",
+      "tech": "Android WebView · Naver Maps · Rendering",
+      "paragraphs": [
+        "Android 앱에서 네이버 지도를 이동할 때 화면이 하얗게 깜빡이는 문제가 발생했습니다.",
+        "원인을 찾기 위해 지도 이동 API, Polygon 갱신, 모달 구조, WebView 렌더링 설정을 바꿔가며 약 10차례 비교 검증했습니다. 일부 방법은 깜빡임이 줄어드는 대신 이동 애니메이션이 사라지거나 WebView가 다시 마운트되는 문제가 있었습니다.",
+        "최종적으로 requestAnimationFrame을 활용해 지도 이동 애니메이션을 직접 구현하고, Polygon 갱신 범위와 CSS 레이어 설정을 조정했습니다. 기존 지도 이동 애니메이션을 유지하면서 화면 깜빡임을 해결했습니다."
+      ]
     },
-    "sentry": {
-      "relatedCaseId":"sentry-operations",
-      "intro":{"id":"ondaji-sentry-highlight","type":"text","preset":"prose","title":"Sentry 운영 오류 대응 자동화","body":"초기 수집 오류의 76.6%가 단일 Axios 이슈에 묶여 있어 API별 문제를 구분하기 어려웠습니다.\n\nAPI별 fingerprint를 재설계하고 Jira Automation Webhook을 연결해 Slack 알림, Jira 티켓 생성·재사용과 담당자 배정 흐름을 구성했습니다. 약 2주 동안 시범 운영했습니다.","emphasis":""},
-      "visual":{"id":"ondaji-sentry-flow","type":"timeline","preset":"horizontal","items":[
-        {"period":"01","title":"Sentry fingerprint","body":"API별 이슈 그룹화"},
-        {"period":"02","title":"Automation Webhook","body":"Jira Automation으로 전달"},
-        {"period":"03","title":"Slack · Jira","body":"알림·티켓 생성 및 재사용"},
-        {"period":"04","title":"담당자 배정","body":"팀 대응 흐름에 연결"}
-      ]}
+    {
+      "title": "Sentry 오류 분류 체계 개선 및 Jira·Slack 운영 대응 자동화",
+      "tech": "Sentry · Jira Automation · Slack Block Kit",
+      "paragraphs": [
+        "오류 분석부터 버그 티켓 생성·담당자 배정까지 자동화해 Jira 버그 티켓 생성 건수를 50% 이상 줄이고, Slack 오류 알림을 하루 10건 이상에서 주 10건 미만으로 개선했습니다.",
+        "기존에는 30일간 수집된 오류 1,093건 중 837건(76.6%)이 하나의 Axios 이슈로 묶여 있어 개별 API의 오류를 파악하기 어려웠습니다. HTTP 메서드·API 경로·응답 코드 등을 기준으로 오류 분류 방식을 재설계해 문제가 발생한 API를 구분할 수 있도록 개선했습니다.",
+        "Slack Block Kit으로 오류 발생 API, 응답 코드, 발생 횟수, 실행 환경, 배포 버전을 한눈에 확인할 수 있는 알림 템플릿을 직접 제작했습니다. Jira Automation을 활용해 기존 티켓 조회 및 재사용, 신규 버그 티켓 생성, 기능별 담당자 자동 배정까지 구현하고, 생성된 티켓을 원본 Slack 알림 스레드에 연결했습니다.",
+        "운영 이후 개발자들이 오류를 빠르게 파악하고 수정할 수 있게 됐습니다. 중복·구버전 오류 알림까지 정리해 불필요한 알림을 줄이고, 실제 버그 수정으로 이어지는 팀 단위 오류 대응 체계를 구축했습니다."
+      ]
     },
-    "migration": {
-      "caseId":"next-react-upgrade",
-      "intro":{"id":"ondaji-migration-highlight","type":"text","preset":"prose","title":"Next.js·React 마이그레이션","body":"Next.js 13→15·React 18→19 전환 전략을 비교하고 호환성 문제에 대응했습니다. 후속 Next.js 16·Turbopack 전환에서도 주요 회귀를 검증했습니다.\n\n로컬 프로덕션 빌드가 평균 140초에서 69초로 약 51% 단축됐습니다.","emphasis":""},
-      "visual":{"id":"ondaji-build-comparison","type":"metrics","preset":"inline","items":[
-        {"label":"전환 전","value":"140초","evidence":"캐시 없는 로컬 프로덕션 빌드"},
-        {"label":"Next.js 16 · Turbopack 전환 후","value":"69초","evidence":"약 51% 단축"}
-      ]},
-      "conditions":"Apple M3 Pro · 캐시 없는 로컬 프로덕션 빌드 · 변경 전·후 각 2회 평균. Next.js 버전 변경과 Turbopack 전환을 함께 적용한 로컬 빌드 비교입니다."
+    {
+      "title": "Next.js·React 마이그레이션 및 빌드 최적화",
+      "tech": "Next.js · React · TypeScript · Turbopack",
+      "paragraphs": [
+        "Next.js 2회(13→15→16), React 1회(18→19), 총 3차례의 메이저 버전 업그레이드를 진행했습니다.",
+        "기존 서비스의 CSR 구조와 React Native WebView 연동을 유지하면서 Next.js 15·React 19 전환 과정에서 발생한 라우팅, 타입, Hydration 문제 등을 해결했습니다. 총 122개 파일·28개 라우트의 변경 사항을 반영했습니다.",
+        "Next.js 16 업그레이드 후 지도 검색 조건이 의도치 않게 초기화되는 문제를 수정했습니다. 또한 16.4.x에서 뒤로가기 시 이전 화면으로 복귀하지 못하는 오류를 발견해, 해당 문제가 발생하지 않는 16.3.8을 최종 적용했습니다.",
+        "추가로, Turbopack 전환까지 적용해 로컬 프로덕션 빌드 시간을 평균 140초에서 69초로 단축했습니다.",
+        "이 작업을 계기로 지속적인 의존성 관리의 필요성을 느껴, Jenkins에서 Renovate가 정기적으로 실행되도록 구성했습니다."
+      ]
+    }
+  ],
+  "additional": [
+    {
+      "title": "Renovate·Jenkins 기반 의존성 관리 자동화",
+      "tech": "Renovate · Jenkins · Docker · GitHub Actions",
+      "paragraphs": [
+        "의존성 업데이트 PR 생성부터 빌드 검증, 실패 결과 피드백까지 자동화했습니다.",
+        "Jenkins에서 Self-hosted Renovate를 정기 실행하고, Patch·Minor·Major 업데이트별 PR 생성 정책을 구성했습니다. 업데이트 브랜치마다 Docker 빌드를 실행해 GitHub Status에 결과를 반영하고, Jenkins 명령과 GitHub Actions를 활용해 빌드 실패 시 PR 봇이 실패 로그를 자동으로 댓글에 남기도록 구현했습니다."
+      ]
+    },
+    {
+      "title": "TanStack Query 캐시 정책 및 팀 개발 컨벤션 수립",
+      "tech": "TanStack Query · TypeScript",
+      "paragraphs": [
+        "계정 전환 시 다른 사용자의 데이터가 노출되는 캐시 문제를 해결하고, 팀 공통 TanStack Query 개발 기준을 수립했습니다.",
+        "Query Key에 사용자 식별자를 반영해 계정 간 캐시 재사용 문제를 수정했습니다. 이후 Query Key 작성 규칙과 캐시 무효화·재조회·제거 기준, staleTime·gcTime 설정 정책을 정리했습니다. 컨벤션 문서를 작성하고 기술 세미나를 진행해 팀원들과 공유했습니다."
+      ]
+    },
+    {
+      "title": "회원정보 수정 화면 통합 및 FSD 구조 개선",
+      "tech": "Next.js · TypeScript · FSD",
+      "paragraphs": [
+        "회원 유형별로 분리된 정보 수정 화면을 URL 기반으로 통합하고, 106개 파일에 걸친 화면·상태·라우팅 구조를 개선했습니다.",
+        "Next.js 동적 라우팅을 활용해 공통 수정 화면을 구성하고, 화면 이동과 폼 초기화 로직을 공통화했습니다. 또한 팀의 FSD 전환에 참여해 회원정보 설정 도메인을 담당하고, 공통 약관 API와 UI를 entities 계층으로 분리했습니다."
+      ]
+    },
+    {
+      "title": "하네스 엔지니어링 활용 및 AI 개발 자동화 확장",
+      "tech": "AI Harness · AI Agent · Sentry · Jira",
+      "paragraphs": [
+        "하네스 엔지니어링을 활용해 코드 분석·수정부터 테스트, PR 작성·검증까지 AI로 수행하고, 운영 버그 대응을 위한 전용 Skill을 추가 개발했습니다.",
+        "기존 사내 AI Harness를 활용해 개발 전반의 작업을 AI로 수행했습니다. 추가로 sentry-bug-fix Skill을 개발해 Sentry 오류로 자동 생성된 Jira 버그 티켓을 AI가 분석하고, 원인 파악부터 코드 수정, 정적 검사·화면 검증, PR 작성 및 검증까지 수행하도록 확장했습니다."
+      ]
+    }
+  ],
+  "evidence": {
+    "recorded-region-search": {
+      "id": "recorded-region-search",
+      "type": "video",
+      "src": "/media/ondaji-evidence/recorded-region-search.mp4",
+      "poster": "/media/ondaji-evidence/recorded-region-search-poster.png",
+      "width": 392,
+      "height": 856,
+      "alt": "지역명 강남 검색 후보에서 대치동을 선택하고 지도와 기관 목록이 전환되는 무음 영상",
+      "caption": "지역명 검색 → 지역 선택 → 지도 이동과 기관 목록 확인"
+    },
+    "recorded-document-autofill": {
+      "id": "recorded-document-autofill",
+      "type": "video",
+      "src": "/media/ondaji-evidence/recorded-document-autofill.mp4",
+      "poster": "/media/ondaji-evidence/recorded-document-autofill-poster.png",
+      "width": 378,
+      "height": 820,
+      "alt": "증빙서류 첨부 후 서버 응답으로 정보가 자동 입력되고 다음 버튼이 활성화되는 동작 영상. 테스트 데이터는 블러 처리.",
+      "caption": "증빙서류 첨부 → 정보 자동 입력 · 테스트 데이터(블러 처리) · 편집 영상"
+    },
+    "recorded-editor-divider-more": {
+      "id": "recorded-editor-divider-more",
+      "type": "video",
+      "src": "/media/ondaji-evidence/recorded-editor-divider-more.mp4",
+      "poster": "/media/ondaji-evidence/recorded-editor-divider-more-poster.png",
+      "width": 1390,
+      "height": 700,
+      "alt": "관리자 콘텐츠 에디터에서 구분선과 더보기 영역을 편집하는 동작 영상",
+      "caption": "구분선 삽입과 더보기 영역 편집 · 관리자"
+    },
+    "recorded-link-preview": {
+      "id": "recorded-link-preview",
+      "type": "video",
+      "src": "/media/ondaji-evidence/recorded-link-preview.mp4",
+      "poster": "/media/ondaji-evidence/recorded-link-preview-poster.png",
+      "width": 1390,
+      "height": 700,
+      "alt": "링크 등록 모달에서 URL 입력 후 제목과 썸네일을 확인하고 영상을 재생한 뒤 본문에 추가하는 무음 영상",
+      "caption": "URL 등록 → 제목·썸네일 확인 → 모달 내 영상 재생 → 본문 추가"
+    },
+    "recorded-app-preview": {
+      "id": "recorded-app-preview",
+      "type": "image",
+      "src": "/media/ondaji-evidence/recorded-app-preview.png",
+      "width": 604,
+      "height": 830,
+      "alt": "관리자 콘텐츠의 앱 화면 미리보기",
+      "caption": "앱 화면 미리보기 · 관리자"
+    },
+    "recorded-pc-preview": {
+      "id": "recorded-pc-preview",
+      "type": "image",
+      "src": "/media/ondaji-evidence/recorded-pc-preview.png",
+      "width": 964,
+      "height": 756,
+      "alt": "관리자 콘텐츠의 PC 화면 미리보기",
+      "caption": "PC 화면 미리보기 · 관리자"
     }
   },
-  "additional":{"id":"ondaji-additional","type":"timeline","preset":"vertical","items":[
-    {"period":"01","title":"TanStack Query","body":"프로필·약관 재동의 Query Key에 userId를 포함해 계정 전환 시 캐시 재사용 문제를 수정하고, Query Key·캐시 정책 컨벤션을 공유했습니다."},
-    {"period":"02","title":"Renovate + Jenkins","body":"셀프 호스팅 Renovate의 업데이트 PR 생성, 브랜치별 Docker 빌드와 GitHub Status·실패 로그 피드백을 자동화했습니다. 병합과 운영 배포는 개발자 검토 영역으로 유지했습니다."},
-    {"period":"03","title":"FSD","body":"팀 단위 FSD 전환에 참여해 회원정보 설정 도메인을 담당하고, 공통 약관 API·UI를 entities에 분리했습니다."},
-    {"period":"04","title":"UCB Simulator","body":"제공된 UCB 계산식으로 예상 노출 순위를 표시하고, 가중치 변경 후에는 재시뮬레이션을 거쳐 서버에 적용하도록 관리 흐름을 구현했습니다."}
-  ]},
-  "explore": [
-    {"title":"Sentry 운영 오류 대응 자동화","category":"Observability","summary":"API별 이슈 분류와 알림·티켓·담당자 배정 흐름.","caseId":"","pending":"상세 준비 중"},
-    {"title":"Android WebView 지도 렌더링","category":"Web / Native","summary":"하드웨어 가속을 유지하면서 지도 플리커를 해결한 과정.","caseId":"map-sdk","pending":""},
-    {"title":"Next.js·React 마이그레이션","category":"Platform","summary":"전환 전략·호환성 대응과 로컬 빌드 최적화.","caseId":"next-react-upgrade","pending":""}
-  ]
+  "buildConditions": "Apple M3 Pro · 캐시 없는 로컬 프로덕션 빌드 · 변경 전·후 각 2회 평균. Next.js 버전 변경과 Turbopack 전환을 함께 적용한 로컬 빌드 비교입니다.",
+  "mapNotionUrl": null
 }

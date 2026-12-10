@@ -48,9 +48,9 @@ export default async function ProjectDetail({ params }: { params: Promise<{ slug
           </div>
           <h1>{project.name}</h1>
           <div className="detail-hero-bottom">
-            <p className="detail-lead">{project.oneLiner}</p>
+            <p className="detail-lead">{hasOndajiPreview ? ondajiPreviewContent.hero.subtitle : project.oneLiner}{hasOndajiPreview && <span className="ondaji-hero-summary">{ondajiPreviewContent.hero.body}</span>}</p>
             <div className="detail-facts">
-              {project.period && <div><span>Period</span><strong>{project.period}</strong></div>}
+              {project.period && <div><span>Period</span><strong>{hasOndajiPreview ? ondajiPreviewContent.hero.period : project.period}</strong></div>}
               {project.role && <div><span>Role</span><strong>{hasOndajiPreview ? ondajiPreviewContent.hero.role : project.role}</strong></div>}
               {project.techStack.length > 0 && <div><span>Stack</span><strong>{(hasOndajiPreview ? ondajiPreviewContent.hero.techStack : project.techStack).join(" · ")}</strong></div>}
             </div>
