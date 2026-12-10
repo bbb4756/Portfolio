@@ -13,6 +13,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const cases = await getPublishedEngineeringCases();
   const { slug } = await params;
   const item = cases.find((entry) => entry.slug === slug);
+  if (!item && process.env.CMS_ENVIRONMENT === "preview" && slug === ondajiPendingCase.slug) return { title: `${ondajiPendingCase.title} — Engineering Case`, description: "상세 내용 준비 중" };
   return item ? { title: `${item.title} — Engineering Case`, description: item.summary || item.background } : {};
 }
 

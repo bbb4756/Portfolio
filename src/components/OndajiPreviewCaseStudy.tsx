@@ -12,10 +12,10 @@ function Evidence({ id }: { id: string }) {
   </figure>;
 }
 
-export function OndajiPreviewCaseStudy({ cases }: { project: Project; media: MediaItem[]; cases: EngineeringCase[] }) {
+export function OndajiPreviewCaseStudy({ project, cases }: { project: Project; media: MediaItem[]; cases: EngineeringCase[] }) {
   const { overview } = content;
   const migration = cases.find(item => item.id === "next-react-upgrade");
-  const sentry = cases.find(item => item.projectIds.includes("ondaji") && `${item.summary} ${item.implementation}`.includes("Jira Automation"));
+  const sentry = cases.find(item => item.projectIds.includes(project.id) && `${item.summary} ${item.implementation}`.includes("Jira Automation"));
   const paragraphs = (items: string[]) => items.map(text => <p key={text}>{text}</p>);
   return <>
     <EditorialCaseSection number="02" label="Product Overview" title={overview.title}>
