@@ -15,7 +15,7 @@ export type OndajiCaseKey = keyof typeof ondajiCaseLinks;
 export function resolveOndajiCase(key: OndajiCaseKey, cases: EngineeringCase[]) {
   const entry = ondajiCaseLinks[key];
   const existing = cases.find(item => item.status === "published" && (
-    entry.caseId ? item.id === entry.caseId : item.slug === entry.slug
+    item.id === entry.caseId || item.slug === entry.slug
   ));
   return { href: `/engineering/${existing?.slug || entry.slug}`, pending: !existing };
 }

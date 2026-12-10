@@ -19,7 +19,7 @@ export function OndajiPreviewCaseStudy({ cases }: { project: Project; media: Med
   const { overview } = content;
   const technicalLink = (key: OndajiCaseKey) => {
     const link = resolveOndajiCase(key, cases);
-    return <div className="case-detail-action"><Link className="case-detail-link" href={link.href}>기술 상세 보기 <span aria-hidden="true">↗</span></Link>{link.pending && <span className="case-pending-label">상세 내용 준비 중</span>}</div>;
+    return <div className="case-detail-action"><Link className="case-detail-link" href={link.href} aria-label={`${ondajiCaseLinks[key].title} — 기술 상세 보기${link.pending ? " · 상세 내용 준비 중" : ""}`}>기술 상세 보기 <span aria-hidden="true">↗</span></Link>{link.pending && <span className="case-pending-label">상세 내용 준비 중</span>}</div>;
   };
   const paragraphs = (items: string[]) => items.map(text => <p key={text}>{text}</p>);
   return <>
