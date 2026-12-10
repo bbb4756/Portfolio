@@ -1,4 +1,5 @@
 import { ondajiCaseLinks } from "@/lib/preview/ondaji-case-links";
+import pendingStyles from "./preview-pending.module.css";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -24,7 +25,7 @@ export default async function EngineeringDetail({ params }: { params: Promise<{ 
   const index = cases.findIndex((entry) => entry.slug === slug);
   const item = cases[index];
   const pending = process.env.CMS_ENVIRONMENT === "preview" ? Object.values(ondajiCaseLinks).find(entry => entry.slug === slug) : undefined;
-  if (!item && pending) return <><SiteHeader /><main id="main" className="engineering-page engineering-detail"><header className="engineering-case-hero"><p className="eyebrow">Engineering Case</p><h1>{pending.title}</h1><div className="engineering-case-intro"><p>상세 내용 준비 중</p><div><span>Stack</span><p>{pending.tech}</p></div></div><Link href="/projects/ondaji">온닫이 프로젝트로 돌아가기 ↗</Link></header></main></>;
+  if (!item && pending) return <><SiteHeader /><main id="main" className="engineering-page engineering-detail"><header className={pendingStyles.hero}><p className="eyebrow">Engineering Case</p><h1>{pending.title}</h1><div className={pendingStyles.meta}><p>상세 내용 준비 중</p><div><span>Stack</span><p>{pending.tech}</p></div></div><Link href="/projects/ondaji">온닫이 프로젝트로 돌아가기 ↗</Link></header></main></>;
   if (!item) notFound();
   const previous = cases[(index - 1 + cases.length) % cases.length];
   const next = cases[(index + 1) % cases.length];
