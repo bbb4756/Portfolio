@@ -9,9 +9,9 @@ const observedSelectors = [
   ".project-pagination",
 ].join(",");
 
-export function OndajiDetailMotion() {
+export function OndajiDetailMotion({ rootSelector = '.detail-page[data-project="ondaji"]' }: { rootSelector?: string }) {
   useEffect(() => {
-    const root = document.querySelector<HTMLElement>('.detail-page[data-project="ondaji"]');
+    const root = document.querySelector<HTMLElement>(rootSelector);
     if (!root) return;
 
     const sections = Array.from(root.querySelectorAll<HTMLElement>(observedSelectors));
@@ -53,7 +53,7 @@ export function OndajiDetailMotion() {
       if (readyFrame) window.cancelAnimationFrame(readyFrame);
       delete root.dataset.revealReady;
     };
-  }, []);
+  }, [rootSelector]);
 
   return null;
 }

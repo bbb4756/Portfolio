@@ -2,8 +2,13 @@ import Link from "next/link";
 import type { CaseStudyBlock, MediaItem, Project } from "@/lib/schema";
 import { DeviceShowcase, PlayableMedia } from "./MediaStage";
 import { MermaidDiagram } from "./MermaidDiagram";
+import { ContributionList } from "./ContributionList";
+import { ProductMediaSequence } from "./ProductMediaSequence";
 
 export function BlockRenderer({ block, media, projects, projectSlug }: { block: CaseStudyBlock; media: MediaItem[]; projects: Project[]; projectSlug?: string }) {
+  if (block.type === "timeline" && ["ondaji", "gyeolgwamisang"].includes(projectSlug ?? "")) return <ContributionList block={block} />;
+  if (block.type === "device-showcase" && projectSlug === "gyeolgwamisang") return <ProductMediaSequence block={block} media={media} />;
+  if (block.type === "callout" && projectSlug === "gyeolgwamisang") return <section className="case-block product-launch"><header className="product-section-heading"><p className="eyebrow">Launch &amp; Verification</p><h2>{block.title}</h2></header><p>{block.body}</p></section>;
   if (block.type === "text") return <section className={`case-block prose-block preset-${block.preset}`}><p className="eyebrow">Narrative</p>{block.title && <h2>{block.title}</h2>}<p>{block.body}</p>{block.emphasis && <strong>{block.emphasis}</strong>}</section>;
   if (block.type === "image" || block.type === "video") {
     const item = media.find((entry) => entry.id === block.mediaId);

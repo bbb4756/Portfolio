@@ -5,7 +5,7 @@ import { useEffect, useRef } from "react";
 import type { MediaItem, Project } from "@/lib/schema";
 import { MediaStage } from "@/components/MediaStage";
 
-export function EditorialWork({ projects, media }: { projects: Project[]; media: MediaItem[] }) {
+export function EditorialWork({ projects, media, resultDetailsHref }: { projects: Project[]; media: MediaItem[]; resultDetailsHref?: string }) {
   const listRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -46,7 +46,9 @@ export function EditorialWork({ projects, media }: { projects: Project[]; media:
         <h2 id="selected-work-title"><span>Selected</span><span>Work</span></h2>
       </header>
       <div className="editorial-work-list" ref={listRef}>
-        {projects.map((project, index) => (
+        {projects.map((project, index) => {
+          const result = project.blocks.flatMap((block) => block.type === "timeline" ? block.items : []).find((item) => item.result?.summary)?.result;
+          return (
           <article className={`editorial-project editorial-project-${index + 1}`} data-editorial-project key={project.id}>
             <Link href={`/projects/${project.slug}`} className="editorial-project-media">
               <MediaStage project={project} media={media} restrained />
@@ -55,11 +57,13 @@ export function EditorialWork({ projects, media }: { projects: Project[]; media:
               <span>{String(index + 1).padStart(2, "0")} / {String(projects.length).padStart(2, "0")}</span>
               <h3><Link href={`/projects/${project.slug}`}>{project.name}</Link></h3>
               {project.subtitle && <small>{project.subtitle}</small>}
+              {project.role && <p className="editorial-project-role"><span>Role</span>{project.role}</p>}
+              {result?.summary && <div className="editorial-project-result"><p><strong>로컬 빌드 시간 {result.label.replace(/^[−-]/, "")} 단축</strong></p><small>{result.value} · 캐시 없는 로컬 프로덕션 빌드 기준</small>{resultDetailsHref && <Link href={resultDetailsHref} className="result-details-link">측정 조건 ↗</Link>}</div>}
               <p>{project.listDescription}</p>
               <div className="tag-list">{project.techStack.map((tag) => <span key={tag}>{tag}</span>)}</div>
             </div>
           </article>
-        ))}
+        );})}
       </div>
       <Link href="/projects" className="text-link">View all projects ↗</Link>
     </section>

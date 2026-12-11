@@ -130,7 +130,13 @@ export const timelineBlockSchema = z.object({
   id: z.string(),
   type: z.literal("timeline"),
   preset: z.enum(["vertical", "horizontal"]).default("vertical"),
-  items: z.array(z.object({ period: z.string(), title: z.string(), body: z.string().default("") })).default([]),
+  items: z.array(z.object({
+    period: z.string(),
+    title: z.string(),
+    body: z.string().default(""),
+    group: z.string().optional(),
+    result: metricsBlockSchema.shape.items.unwrap().element.extend({ summary: z.string().optional() }).optional(),
+  })).default([]),
 });
 
 export const beforeAfterBlockSchema = z.object({

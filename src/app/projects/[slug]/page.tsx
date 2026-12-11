@@ -6,6 +6,11 @@ import { MediaStage } from "@/components/MediaStage";
 import { OndajiDetailMotion } from "@/components/OndajiDetailMotion";
 import { SiteHeader } from "@/components/SiteHeader";
 import { getMedia, getProjectBySlug, getPublishedEngineeringCases, getPublishedProjects } from "@/lib/content";
+import styles from "./product-case.module.css";
+import ondajiStyles from "./ondaji-case.module.css";
+import { OndajiPreviewCaseStudy } from "@/components/OndajiPreviewCaseStudy";
+import { ondajiPreviewContent } from "@/lib/preview/ondaji-detail";
+import { isOndajiReleaseEnabled } from "@/lib/preview/ondaji-release";
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const project = await getProjectBySlug((await params).slug);
@@ -23,44 +28,50 @@ export default async function ProjectDetail({ params }: { params: Promise<{ slug
   const relatedProjects = project.relatedProjectIds.map((id) => projects.find((item) => item.id === id)).filter((item) => item !== undefined);
   const displayIndex = index >= 0 ? index + 1 : 1;
   const isOndaji = project.slug === "ondaji";
+  const isProductCase = project.slug === "gyeolgwamisang";
+  const hasOndajiPreview = isOndaji && isOndajiReleaseEnabled();
   const overview = project.detailedIntroduction && (
     <section className="detail-introduction">
-      <p className="eyebrow">Overview</p>
+      <p className="eyebrow">{isProductCase ? "Project Overview" : "Overview"}</p>
       <p>{project.detailedIntroduction}</p>
     </section>
   );
   return (
     <>
       <SiteHeader />
-      <main id="main" className="detail-page" data-project={project.slug}>
-        {project.slug === "ondaji" && <OndajiDetailMotion />}
+      <main id="main" className={`detail-page${isProductCase ? ` ${styles.productCase}` : ""}${hasOndajiPreview ? ` ${ondajiStyles.ondajiCase}` : ""}`} data-project={project.slug}>
+        {isOndaji && <OndajiDetailMotion />}
+        {isProductCase && <OndajiDetailMotion rootSelector='.detail-page[data-project="gyeolgwamisang"]' />}
         <header className="detail-hero">
           <div className="detail-hero-top">
-            <p className="eyebrow">{String(displayIndex).padStart(2, "0")} / {String(projects.length).padStart(2, "0")} · {project.projectType} / {project.platform}</p>
+            <p className="eyebrow">{hasOndajiPreview ? "01 / Hero" : `${String(displayIndex).padStart(2, "0")} / ${String(projects.length).padStart(2, "0")}`} · {project.projectType} / {project.platform}</p>
             <Link href="/projects">All projects ↗</Link>
           </div>
           <h1>{project.name}</h1>
           <div className="detail-hero-bottom">
-            <p className="detail-lead">{project.oneLiner}</p>
+            <p className="detail-lead">{hasOndajiPreview ? ondajiPreviewContent.hero.subtitle : project.oneLiner}{hasOndajiPreview && <span className="ondaji-hero-summary">{ondajiPreviewContent.hero.body}</span>}</p>
             <div className="detail-facts">
-              {project.period && <div><span>Period</span><strong>{project.period}</strong></div>}
-              {project.role && <div><span>Role</span><strong>{project.role}</strong></div>}
-              {project.techStack.length > 0 && <div><span>Stack</span><strong>{project.techStack.join(" · ")}</strong></div>}
+              {project.period && <div><span>Period</span><strong>{hasOndajiPreview ? ondajiPreviewContent.hero.period : project.period}</strong></div>}
+              {project.role && <div><span>Role</span><strong>{hasOndajiPreview ? ondajiPreviewContent.hero.role : project.role}</strong></div>}
+              {project.techStack.length > 0 && <div><span>Stack</span><strong>{(hasOndajiPreview ? ondajiPreviewContent.hero.techStack : project.techStack).join(" · ")}</strong></div>}
             </div>
           </div>
         </header>
-        <section className="detail-stage" aria-label={`${project.name} project media`}>
+        {isProductCase && overview}
+        {!isProductCase && <section className="detail-stage" aria-label={`${project.name} project media`}>
           <div className="detail-stage-head" aria-hidden="true">
             <span>{isOndaji ? "Product showcase" : "Selected media"}</span>
             <span>{isOndaji ? "Actual service screens" : "Actual product / M2"}</span>
           </div>
           <MediaStage project={project} media={media} interactive />
-        </section>
-        {overview}
+        </section>}
+        {!isProductCase && !hasOndajiPreview && overview}
         <div className="case-study">
+          {hasOndajiPreview ? <OndajiPreviewCaseStudy project={project} media={media} cases={engineeringCases} /> : <>
           {project.blocks.map((block) => <BlockRenderer key={block.id} block={block} media={media} projects={projects} projectSlug={project.slug} />)}
           {relatedCases.length > 0 && <section className="case-block related-block"><p className="eyebrow">Engineering cases</p>{relatedCases.map((item) => <Link key={item.id} href={`/engineering/${item.slug}`}>{item.title} ↗</Link>)}</section>}
           {relatedProjects.length > 0 && <section className="case-block related-block"><p className="eyebrow">Related projects</p>{relatedProjects.map((item) => <Link key={item.id} href={`/projects/${item.slug}`}>{item.name} ↗</Link>)}</section>}
+          </>}
         </div>
         <nav className="project-pagination" aria-label="Project navigation">
           <Link href={`/projects/${previous.slug}`}><span>Previous project</span>{previous.name}</Link>
