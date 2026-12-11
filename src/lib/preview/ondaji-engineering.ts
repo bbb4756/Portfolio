@@ -1,5 +1,6 @@
 import { z } from "zod";
 import source from "../../../content/preview/ondaji-engineering.json";
+import { isOndajiReleaseEnabled } from "./ondaji-release";
 
 const section = z.object({ title: z.string(), body: z.string() });
 const caseSchema = z.object({
@@ -10,12 +11,12 @@ const caseSchema = z.object({
   relatedSlugs: z.array(z.string()), measurementNote: z.string(),
 });
 
-// Versioned Preview articles. Production and CMS records use the existing path.
+// Approved versioned articles; other URLs keep the existing CMS path.
 const articles = z.array(caseSchema).parse(source);
 export type OndajiEngineeringArticle = z.infer<typeof caseSchema>;
 
 export function getOndajiEngineeringCase(slug: string) {
-  return process.env.CMS_ENVIRONMENT === "preview"
+  return isOndajiReleaseEnabled()
     ? articles.find((article) => article.slug === slug)
     : undefined;
 }

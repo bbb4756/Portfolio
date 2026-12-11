@@ -1,7 +1,7 @@
 import { z } from "zod";
 import source from "../../../content/preview/ondaji-detail.json";
 
-// Versioned Preview presentation only; CMS records remain unchanged.
+// Approved versioned presentation; its historical path is retained without duplicating CMS data.
 const article = z.object({ title: z.string(), tech: z.string(), paragraphs: z.array(z.string()) });
 const evidence = z.object({ id: z.string(), type: z.enum(["image", "video"]), src: z.string().startsWith("/media/ondaji-evidence/"), poster: z.string().optional(), width: z.number().positive(), height: z.number().positive(), alt: z.string(), caption: z.string() });
 export const ondajiPreviewContent = z.object({

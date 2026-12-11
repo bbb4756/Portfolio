@@ -10,6 +10,7 @@ import styles from "./product-case.module.css";
 import ondajiStyles from "./ondaji-case.module.css";
 import { OndajiPreviewCaseStudy } from "@/components/OndajiPreviewCaseStudy";
 import { ondajiPreviewContent } from "@/lib/preview/ondaji-detail";
+import { isOndajiReleaseEnabled } from "@/lib/preview/ondaji-release";
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const project = await getProjectBySlug((await params).slug);
@@ -28,7 +29,7 @@ export default async function ProjectDetail({ params }: { params: Promise<{ slug
   const displayIndex = index >= 0 ? index + 1 : 1;
   const isOndaji = project.slug === "ondaji";
   const isProductCase = project.slug === "gyeolgwamisang";
-  const hasOndajiPreview = isOndaji && process.env.CMS_ENVIRONMENT === "preview";
+  const hasOndajiPreview = isOndaji && isOndajiReleaseEnabled();
   const overview = project.detailedIntroduction && (
     <section className="detail-introduction">
       <p className="eyebrow">{isProductCase ? "Project Overview" : "Overview"}</p>
