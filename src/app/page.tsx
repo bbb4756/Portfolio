@@ -32,7 +32,7 @@ export default async function Home() {
       <EditorialWork projects={selected} media={media} resultDetailsHref={buildCase ? `/engineering/${buildCase.slug}` : undefined} />
       <section className="focus-section">
         <p className="eyebrow">02 / Engineering Focus</p>
-        <div className="focus-case-list">{focusCases.map((item, index) => <article key={item.slug}><span>{String(index + 1).padStart(2, "0")}</span><div><h3>{item.title}</h3><p>{item.result}</p></div><Link href={`/engineering/${item.slug}`} aria-label={`${item.title} 상세 보기`}>Read case ↗</Link></article>)}</div>
+        <div className="focus-case-list">{focusCases.map((item, index) => <article key={item.slug}><span>{String(index + 1).padStart(2, "0")}</span><div><h3>{item.title}</h3><p>{item.result}</p></div><Link href={`/engineering/${item.slug}`} aria-label={`Read case — ${item.title} 상세 보기`}>Read case ↗</Link></article>)}</div>
         {cases.length > 0 && <Link href="/engineering" className="text-link">Read engineering cases ↗</Link>}
       </section>
       <section className="experience-section" id="experience">

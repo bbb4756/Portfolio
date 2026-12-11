@@ -32,7 +32,7 @@ export function BuildPerformanceEvidence() {
   const after = 69;
   const reduction = Math.round((1 - after / before) * 100);
   return <figure className={styles.evidence} aria-labelledby="build-evidence-caption" data-evidence="build">
-    <div className={styles.buildHeading}><figcaption id="build-evidence-caption">로컬 프로덕션 빌드 시간</figcaption><p><strong>약 {reduction}%</strong><span>단축</span></p></div>
+    <figcaption id="build-evidence-caption" className={styles.buildHeading}><span>로컬 프로덕션 빌드 시간</span><p><strong>약 {reduction}%</strong><span>단축</span></p></figcaption>
     <dl className={styles.chart}>{[["Before · webpack", before], ["After · Next.js 16 / Turbopack", after]].map(([label, value], index) => <div key={label} className={styles.row}><dt>{label}</dt><dd><span className={styles.track} aria-hidden="true"><span className={index === 1 ? styles.after : styles.before} style={{ width: `${Number(value) / before * 100}%` }} /></span><strong>{value}초</strong></dd></div>)}</dl>
     <p className={styles.conditions}>Apple M3 Pro · 캐시 없는 로컬 프로덕션 빌드 · 변경 전후 각 2회 평균</p>
     <p className={styles.conditions}>Next.js 버전 변경과 Turbopack 전환을 함께 적용한 측정 결과입니다.</p>

@@ -18,7 +18,7 @@
 .thread p { margin: 8px 0 0; font-size: 14px; line-height: 1.8; word-break: keep-all; }
 .thread code { color: var(--text); font: 13px ui-monospace,SFMono-Regular,monospace; }
 .buildHeading { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 32px; }
-.buildHeading figcaption { font-size: 18px; font-weight: 550; line-height: 1.5; word-break: keep-all; }
+.buildHeading > span { display: block; font-size: 18px; font-weight: 550; line-height: 1.5; word-break: keep-all; }
 .buildHeading p { display: flex; align-items: baseline; gap: 10px; margin: 0; white-space: nowrap; }
 .buildHeading strong { color: var(--accent); font: 550 44px/1 Anybody,PlexKR,sans-serif; letter-spacing: -.025em; }
 .buildHeading p > span { font-size: 15px; }
