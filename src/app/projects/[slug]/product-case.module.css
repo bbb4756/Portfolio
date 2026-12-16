@@ -4,6 +4,10 @@
 }
 
 .productCase :global(.detail-hero) { min-height: 380px; }
+.productCase :global(.detail-hero h1) { max-width: 1050px; font-size: clamp(40px,5vw,64px); line-height: 1.25; word-break: keep-all; text-wrap: balance; }
+.serviceLink { grid-column: 1/-1; justify-self: start; display: inline-flex; gap: 30px; align-items: center; min-height: 44px; font-size: 14px; margin-bottom: 20px; border-bottom: 1px solid var(--line); }
+.serviceLink:hover { color: var(--accent); }
+.serviceLink:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
 .productCase :global(.detail-introduction) { padding-block: 40px; grid-template-columns: 180px minmax(0, 720px); justify-content: center; gap: 28px; }
 .productCase :global(.detail-introduction > .eyebrow) { grid-column: auto; }
 .productCase :global(.detail-introduction > p:last-child) { grid-column: auto; font-size: 18px; line-height: 1.75; }

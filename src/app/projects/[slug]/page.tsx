@@ -11,6 +11,7 @@ import ondajiStyles from "./ondaji-case.module.css";
 import { OndajiPreviewCaseStudy } from "@/components/OndajiPreviewCaseStudy";
 import { ondajiPreviewContent } from "@/lib/preview/ondaji-detail";
 import { isOndajiReleaseEnabled } from "@/lib/preview/ondaji-release";
+import { RelationshipCaseStudy } from "@/components/RelationshipCaseStudy";
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const project = await getProjectBySlug((await params).slug);
@@ -48,6 +49,7 @@ export default async function ProjectDetail({ params }: { params: Promise<{ slug
             <Link href="/projects">All projects ↗</Link>
           </div>
           <h1>{project.name}</h1>
+          {(isProductCase || isOndaji) && project.serviceUrl && <a className={styles.serviceLink} href={project.serviceUrl} target="_blank" rel="noopener noreferrer">서비스 바로가기 <span aria-hidden="true">↗</span></a>}
           <div className="detail-hero-bottom">
             <p className="detail-lead">{hasOndajiPreview ? ondajiPreviewContent.hero.subtitle : project.oneLiner}{hasOndajiPreview && <span className="ondaji-hero-summary">{ondajiPreviewContent.hero.body}</span>}</p>
             <div className="detail-facts">
@@ -67,7 +69,7 @@ export default async function ProjectDetail({ params }: { params: Promise<{ slug
         </section>}
         {!isProductCase && !hasOndajiPreview && overview}
         <div className="case-study">
-          {hasOndajiPreview ? <OndajiPreviewCaseStudy project={project} media={media} cases={engineeringCases} /> : <>
+          {isProductCase ? <RelationshipCaseStudy /> : hasOndajiPreview ? <OndajiPreviewCaseStudy project={project} media={media} cases={engineeringCases} /> : <>
           {project.blocks.map((block) => <BlockRenderer key={block.id} block={block} media={media} projects={projects} projectSlug={project.slug} />)}
           {relatedCases.length > 0 && <section className="case-block related-block"><p className="eyebrow">Engineering cases</p>{relatedCases.map((item) => <Link key={item.id} href={`/engineering/${item.slug}`}>{item.title} ↗</Link>)}</section>}
           {relatedProjects.length > 0 && <section className="case-block related-block"><p className="eyebrow">Related projects</p>{relatedProjects.map((item) => <Link key={item.id} href={`/projects/${item.slug}`}>{item.name} ↗</Link>)}</section>}
