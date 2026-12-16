@@ -480,3 +480,6 @@ img,video{display:block;max-width:100%}
   .project-pagination{padding:64px 16px;gap:20px}
   .project-pagination a{font-size:21px}
 }
+
+/* Keep Korean product-name words intact without changing other project titles. */
+.all-projects article[data-project="gyeolgwamisang"] h2{word-break:keep-all;overflow-wrap:normal;line-height:1.15}

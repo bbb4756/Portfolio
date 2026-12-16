@@ -13,6 +13,7 @@ import {
   type SiteSettings,
 } from "./schema";
 import { getAdminSession } from "./session";
+import { presentRelationshipProject, relationshipScreens } from "./relationship-case-study";
 
 type Parser<T> = { safeParse: (value: unknown) => { success: boolean; data?: T; error?: unknown } };
 
@@ -40,6 +41,7 @@ export async function getAllProjects(): Promise<Project[]> {
       seen.add(project.slug);
       return true;
     })
+    .map(presentRelationshipProject)
     .sort((a, b) => a.order - b.order);
 }
 
@@ -56,7 +58,7 @@ export async function getProjectBySlug(slug: string) {
 
 export async function getMedia(): Promise<MediaItem[]> {
   noStore();
-  return (await readCollection<MediaItem>("media", mediaSchema)).sort((a, b) => a.order - b.order);
+  return [...await readCollection<MediaItem>("media", mediaSchema), ...relationshipScreens].sort((a, b) => a.order - b.order);
 }
 
 export async function getExperiences(): Promise<Experience[]> {
