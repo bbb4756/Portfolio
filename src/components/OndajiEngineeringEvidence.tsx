@@ -14,7 +14,7 @@ export function SlackAlertEvidence() {
     ["배포 커밋", "배포 식별자 비공개"],
   ];
   return <figure className={styles.evidence} aria-labelledby="slack-evidence-caption" data-evidence="slack">
-    <figcaption id="slack-evidence-caption" className={styles.caption}>Slack Block Kit <span>실제 템플릿 기반 공개용 예시</span></figcaption>
+    <figcaption id="slack-evidence-caption" className={styles.caption}>Slack Block Kit <span>실제 템플릿 기반 알림 예시</span></figcaption>
     <div className={styles.alert}>
       <div className={styles.bot}><span className={styles.avatar} aria-hidden="true">FE</span><strong>FE 오류 알림봇</strong><span className={styles.app}>앱</span></div>
       <h4>[확인 요청] API 오류</h4>

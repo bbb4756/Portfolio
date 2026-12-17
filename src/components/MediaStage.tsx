@@ -70,7 +70,7 @@ function BrowserFrame({ item, active, frameStyle = "minimal-dark", targetClass }
   if (frameStyle === "none") return <figure className={`media-bare ${visibility}`}><MediaAsset item={item} active={active} /></figure>;
   return (
     <figure className={`browser-frame frame-${frameStyle} ${visibility}`}>
-      <div className="browser-bar"><i /><i /><i /><span>project.local</span></div>
+      <div className="browser-bar"><i /><i /><i /><span>Service screens</span></div>
       <div className="browser-screen"><MediaAsset item={item} active={active} /></div>
     </figure>
   );
