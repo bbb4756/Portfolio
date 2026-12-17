@@ -30,7 +30,7 @@ export function OndajiPreviewCaseStudy({ cases }: { project: Project; media: Med
     </EditorialCaseSection>
     <EditorialCaseSection number="03" label="Selected Work" title="대표 기능">
       {content.features.map((item, i) => <article className={`case-feature case-feature-${i + 1}`} key={item.title}>
-        <div className="case-feature-copy"><span className="case-category">0{i + 1} / {item.tech}</span><h3>{item.title}</h3>{paragraphs(item.paragraphs)}</div>
+        <div className="case-feature-copy"><span className="case-category">0{i + 1} / {item.tech}</span><h3>{item.title}</h3>{paragraphs(item.paragraphs)}{i === 3 && technicalLink("document")}</div>
         {i === 0 && <figure className="case-bridge" aria-label="웹 요청은 브릿지를 거쳐 네이티브로, 권한 상태와 처리 결과는 웹으로 전달됩니다.">
           <div className="case-bridge-flow">
             <div className="case-bridge-node"><span>WEB</span><strong>Next.js · WebView</strong><p>카메라 · 사진 · 위치<br />기능 요청</p></div>
@@ -43,6 +43,7 @@ export function OndajiPreviewCaseStudy({ cases }: { project: Project; media: Med
         </figure>}
         {i === 1 && <div className="case-map-demo"><Evidence id="recorded-region-search" /></div>}
         {i === 2 && <div className="case-editor-demo"><Evidence id="recorded-editor-divider-more" /><details className="case-supporting"><summary>링크 등록 영상과 앱·PC 미리보기 <span>3개 자료 ↗</span></summary><div className="case-supporting-gallery"><Evidence id="recorded-link-preview" /><Evidence id="recorded-app-preview" /><Evidence id="recorded-pc-preview" /></div></details></div>}
+        {i === 3 && <div className="case-map-demo"><Evidence id="recorded-document-autofill" /></div>}
       </article>)}
     </EditorialCaseSection>
     <EditorialCaseSection number="04" label="Engineering Highlights" title="주요 기술 개선">

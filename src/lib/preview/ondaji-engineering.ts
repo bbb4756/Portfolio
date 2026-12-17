@@ -7,7 +7,7 @@ const caseSchema = z.object({
   key: z.string(), slug: z.string(), title: z.string(), technologies: z.array(z.string()),
   summary: z.string(), intro: z.string(),
   chapters: z.array(z.object({ title: z.string(), sections: z.array(section) })),
-  flow: z.object({ title: z.string(), nodes: z.array(z.string()) }),
+  flow: z.object({ title: z.string(), nodes: z.array(z.string()), mode: z.enum(["conditions"]).optional() }),
   relatedSlugs: z.array(z.string()), measurementNote: z.string(),
 });
 

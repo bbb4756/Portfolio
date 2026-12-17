@@ -10,6 +10,7 @@ export const ondajiCaseLinks = {
   query: { category: "Server State", caseId: "tanstack-query-cache", slug: "tanstack-query-cache-consistency", ...content.additional[1] },
   fsd: { category: "Architecture", caseId: "fsd-refactor", slug: "member-profile-fsd-improvement", ...content.additional[2] },
   harness: { category: "AI Workflow", caseId: "", slug: "ai-harness-development-automation", ...content.additional[3] },
+  document: { caseId: "", slug: "document-verification-async-consistency", ...content.features[3] },
 };
 export type OndajiCaseKey = keyof typeof ondajiCaseLinks;
 

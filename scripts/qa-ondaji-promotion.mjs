@@ -25,7 +25,7 @@ function load(file) {
 const { isOndajiReleaseEnabled } = load("src/lib/preview/ondaji-release.ts");
 const { getOndajiEngineeringCase } = load("src/lib/preview/ondaji-engineering.ts");
 const articles = JSON.parse(fs.readFileSync("content/preview/ondaji-engineering.json", "utf8"));
-assert.equal(articles.length, 6);
+assert.equal(articles.length, 7);
 for (const [environment, flag, expected] of [
   ["preview", undefined, true], ["preview", "false", true],
   ["production", undefined, false], ["production", "false", false],
@@ -46,4 +46,4 @@ for (const [environment, flag, expected] of [
   assert.equal(getOndajiEngineeringCase("sentry-frontend-observability"), undefined);
   assert.equal(getOndajiEngineeringCase("unknown-case"), undefined);
 }
-console.log("PASS: release gate matrix, six unchanged articles, and unrelated CMS URL fallback.");
+console.log("PASS: release gate matrix, seven versioned articles, and unrelated CMS URL fallback.");
