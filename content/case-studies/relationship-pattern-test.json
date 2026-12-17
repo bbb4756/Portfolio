@@ -5,7 +5,7 @@
   "period": "2026.08 ~ 2026.12",
   "role": "1인 서비스 기획 및 개발",
   "oneLiner": "22개 상황형 문항을 기반으로 연애 성향과 관계 패턴을 분석하고, 개인화된 무료 결과 및 유료 리포트를 제공하는 웹 서비스입니다.",
-  "detailedIntroduction": "서비스 기획부터 분석 모델 설계, 풀스택 개발, 결제 연동, 품질 검증 및 Production 출시까지 진행했습니다.",
+  "detailedIntroduction": "서비스 기획부터 분석 모델 설계, 풀스택 개발, 결제 연동, 품질 검증 및 정식 출시까지 진행했습니다.",
   "listDescription": "22개 상황형 응답으로 무료 결과와 유료 리포트를 제공하는 웹 서비스를 기획·개발했습니다. 구매본 버전 보존과 비동기 구매 상태, 웹·PDF 데이터 정합성을 설계했습니다.",
   "serviceUrl": "https://www.resultmisang.com/relationship-test",
   "techStack": [
@@ -23,7 +23,7 @@
     {
       "id": "relationship-landing",
       "title": "테스트 시작",
-      "alt": "연애 자폭 패턴 테스트 테스트 시작 실제 서비스 화면",
+      "alt": "연애 자폭 패턴 테스트의 시작 화면",
       "file": "/media/relationship-pattern-test/landing-390.jpg",
       "originalWidth": 390,
       "originalHeight": 844,
@@ -45,7 +45,7 @@
       "file": "/media/relationship-pattern-test/free-result-390.jpg",
       "originalWidth": 390,
       "originalHeight": 844,
-      "caption": "가상 샘플 응답으로 확인한 무료 결과"
+      "caption": "예시 응답으로 생성한 무료 결과"
     }
   ],
   "flow": [
@@ -181,7 +181,7 @@
       "file": "/media/relationship-pattern-test/paid-report-test-390.jpg",
       "width": 375,
       "height": 812,
-      "caption": "실제 유료 리포트 컴포넌트 · 가상 응답 테스트 화면"
+      "caption": "예시 응답으로 생성한 유료 리포트"
     },
     {
       "id": "abilities",
@@ -189,7 +189,7 @@
       "file": "/media/relationship-pattern-test/abilities-test-390.jpg",
       "width": 375,
       "height": 514,
-      "caption": "동일한 가상 응답의 능력치 결과 · 종합 61점 / C"
+      "caption": "동일한 예시 응답의 능력치 결과 · 종합 61점 / C"
     },
     {
       "id": "pdf",
@@ -197,7 +197,7 @@
       "file": "/media/relationship-pattern-test/paid-report-pdf-page-1.jpg",
       "width": 778,
       "height": 1100,
-      "caption": "기존 격리 테스트에서 생성한 실제 5페이지 PDF의 첫 장"
+      "caption": "구매본 PDF · 5페이지 중 첫 장"
     }
   ]
 }

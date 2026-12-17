@@ -30,7 +30,7 @@ const technicalFlows = {
 export function RelationshipCaseStudy() {
   return <>
     <section className={`case-block ${styles.showcase}`} aria-labelledby="relationship-showcase">
-      <header className="product-section-heading"><p className="eyebrow">Product Showcase</p><h2 id="relationship-showcase">응답에서 결과 확인까지</h2><p>현재 공개 서비스의 실제 화면입니다. 무료 결과는 가상 샘플 응답으로 확인했습니다.</p></header>
+      <header className="product-section-heading"><p className="eyebrow">Product Showcase</p><h2 id="relationship-showcase">응답에서 결과 확인까지</h2><p>서비스 시작부터 문항 응답, 무료 결과 확인까지의 흐름입니다.</p></header>
       <ol className={styles.screens}>{relationshipScreens.map((screen, index) => <li key={screen.id}>
         <p className={styles.screenTitle}><span>{String(index + 1).padStart(2, "0")}</span>{screen.title}</p>
         <a href={screen.file} target="_blank" rel="noopener noreferrer" aria-label={`${screen.title} — 화면 크게 보기 · 새 탭`}><DeviceShowcase mediaIds={[screen.id]} media={relationshipScreens} preset="single-phone" /></a>
@@ -39,11 +39,11 @@ export function RelationshipCaseStudy() {
       <ol className={styles.flow} aria-label="서비스 이용 흐름">{content.flow.map((step) => <li key={step}>{step}</li>)}</ol>
     </section>
     <section className={`case-block ${styles.evidence}`} aria-labelledby="relationship-evidence">
-      <header className="product-section-heading"><p className="eyebrow">Report / Test Evidence</p><h2 id="relationship-evidence">유료 리포트와 결과물</h2><p>가상 응답을 사용한 테스트 자료입니다. 실제 결제·운영 사용자 데이터는 포함하지 않았습니다.</p></header>
+      <header className="product-section-heading"><p className="eyebrow">Report Preview</p><h2 id="relationship-evidence">유료 리포트와 결과물</h2><p>예시 응답으로 생성한 유료 리포트와 PDF입니다.</p></header>
       <ol className={styles.evidenceGrid}>{content.evidence.map((item) => <li key={item.id}>
         <h3>{item.title}</h3><a href={item.file} target="_blank" rel="noopener noreferrer" aria-label={`${item.title} — 화면 크게 보기 · 새 탭`}><Image unoptimized src={item.file} alt={item.caption} width={item.width} height={item.height} loading="lazy" /></a><p className={styles.caption}>{item.caption}</p>
       </li>)}</ol>
-      <a className={styles.back} href="/media/relationship-pattern-test/paid-report-test.pdf" target="_blank" rel="noopener noreferrer">테스트 PDF 전체 보기 <span aria-hidden="true">↗</span></a>
+      <a className={styles.back} href="/media/relationship-pattern-test/paid-report-test.pdf" target="_blank" rel="noopener noreferrer">PDF 전체 보기 <span aria-hidden="true">↗</span></a>
     </section>
     <section className={`case-block ${styles.index}`} aria-labelledby="relationship-cases">
       <header className="product-section-heading"><p className="eyebrow">Engineering / 06 Cases</p><h2 id="relationship-cases">핵심 기술 사례</h2></header>
@@ -59,7 +59,7 @@ export function RelationshipCaseStudy() {
           return <figure className={styles.technicalFlow}><figcaption>{flow.title}</figcaption><ol>{flow.steps.map(([label, detail]) => <li key={label}><strong>{label}</strong><span>{detail}</span></li>)}</ol><p className={styles.flowSource}>실제 코드 흐름 · {flow.source}</p></figure>;
         })()}
         {item.measurements && <figure className={styles.measurements}><figcaption>브라우저 PDF의 과거 측정 · 서로 다른 측정 기준</figcaption><dl>{item.measurements.map((measurement) => <div key={measurement.label}><dt>{measurement.label}</dt><dd><strong>{measurement.value}</strong><p>{measurement.condition}</p></dd></div>)}</dl></figure>}
-        <section><h3>{item.id === "pdf-rendering" ? "현재 서버 PDF와 데이터 일관성" : "검증과 결과"}</h3><p>{item.verification}</p></section>
+        <section><h3>{item.id === "pdf-rendering" ? "서버 PDF와 데이터 일관성" : "검증과 결과"}</h3><p>{item.verification}</p></section>
         <a className={styles.back} href="#relationship-cases">기술 사례 목록으로 <span aria-hidden="true">↑</span></a>
       </div>
     </section>)}

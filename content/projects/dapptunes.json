@@ -44,8 +44,8 @@
       "type": "device-showcase",
       "preset": "browser",
       "mediaIds": ["dapptunes"],
-      "title": "Web product presentation",
-      "body": "웹 프로젝트는 스마트폰 프레임을 사용하지 않고 브라우저 프레임으로 표시합니다."
+      "title": "음원 NFT 발행과 스트리밍",
+      "body": "음원 발행, 스트리밍 수익 정산, 토큰 거래 흐름을 구현한 웹 프로젝트의 화면입니다."
     }
   ],
   "engineeringCaseIds": [],
