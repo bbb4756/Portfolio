@@ -178,16 +178,16 @@
     {
       "id": "paid-report",
       "title": "유료 리포트",
-      "file": "/media/relationship-pattern-test/paid-report-test-390.jpg",
-      "width": 375,
+      "file": "/media/relationship-pattern-test/paid-report-preview.png",
+      "width": 360,
       "height": 812,
       "caption": "예시 응답으로 생성한 유료 리포트"
     },
     {
       "id": "abilities",
       "title": "관계 능력치 분석",
-      "file": "/media/relationship-pattern-test/abilities-test-390.jpg",
-      "width": 375,
+      "file": "/media/relationship-pattern-test/abilities-preview.png",
+      "width": 360,
       "height": 514,
       "caption": "동일한 예시 응답의 능력치 결과 · 종합 61점 / C"
     },
