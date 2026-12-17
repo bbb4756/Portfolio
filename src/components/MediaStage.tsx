@@ -79,15 +79,16 @@ function BrowserFrame({ item, active, frameStyle = "minimal-dark", targetClass }
 export function MediaStage({ project, media, interactive = false, restrained = false }: { project: Project; media: MediaItem[]; interactive?: boolean; restrained?: boolean }) {
   const reduced = useReducedMotion();
   const items = useMemo(() => {
-    const ids = [project.presentation.featuredMediaId, ...project.presentation.mediaIds].filter((id, index, values) => id && values.indexOf(id) === index);
+    const ids = [...project.presentation.mediaIds, project.presentation.featuredMediaId].filter((id, index, values) => id && values.indexOf(id) === index);
     return ids.map((id) => media.find((entry) => entry.id === id)).filter((entry) => entry && (entry.showOnMobile || entry.showOnDesktop)) as MediaItem[];
   }, [media, project.presentation.featuredMediaId, project.presentation.mediaIds]);
+  const featuredFirst = [...items].sort((a, b) => Number(b.id === project.presentation.featuredMediaId) - Number(a.id === project.presentation.featuredMediaId));
   const [playing, setPlaying] = useState(false);
   const expandedDesktop = ["multiple-phones", "gallery"].includes(project.presentation.layout);
-  const desktopCandidates = items.filter((item) => item.showOnDesktop);
+  const desktopCandidates = (restrained ? featuredFirst : items).filter((item) => item.showOnDesktop);
   const restrainedDesktopLimit = project.presentation.deviceSize === "source-led" ? 3 : 1;
   const desktopVisible = restrained ? desktopCandidates.slice(0, restrainedDesktopLimit) : expandedDesktop ? desktopCandidates : desktopCandidates.slice(0, 1);
-  const mobileCandidates = items.filter((item) => item.showOnMobile);
+  const mobileCandidates = featuredFirst.filter((item) => item.showOnMobile);
   const mobileVisible = restrained ? mobileCandidates.slice(0, 1) : project.presentation.mobilePreset === "single" ? mobileCandidates.slice(0, 1) : project.presentation.mobilePreset === "two-up" ? mobileCandidates.slice(0, 2) : mobileCandidates;
   const rendered = items.filter((item) => desktopVisible.includes(item) || mobileVisible.includes(item));
   if (!rendered.length) return <div className="media-empty">Media unavailable</div>;

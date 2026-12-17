@@ -14,6 +14,7 @@ import {
 } from "./schema";
 import { getAdminSession } from "./session";
 import { presentRelationshipProject, relationshipScreens } from "./relationship-case-study";
+import { presentOndajiMedia, ondajiRepresentativeMedia } from "./ondaji-media";
 
 type Parser<T> = { safeParse: (value: unknown) => { success: boolean; data?: T; error?: unknown } };
 
@@ -42,6 +43,7 @@ export async function getAllProjects(): Promise<Project[]> {
       return true;
     })
     .map(presentRelationshipProject)
+    .map(presentOndajiMedia)
     .sort((a, b) => a.order - b.order);
 }
 
@@ -58,7 +60,7 @@ export async function getProjectBySlug(slug: string) {
 
 export async function getMedia(): Promise<MediaItem[]> {
   noStore();
-  return [...await readCollection<MediaItem>("media", mediaSchema), ...relationshipScreens].sort((a, b) => a.order - b.order);
+  return [...await readCollection<MediaItem>("media", mediaSchema), ...relationshipScreens, ...ondajiRepresentativeMedia].sort((a, b) => a.order - b.order);
 }
 
 export async function getExperiences(): Promise<Experience[]> {
