@@ -20,7 +20,7 @@ export function OndajiEngineeringCaseStudy({ article }: { article: OndajiEnginee
       {article.intro && <div className={styles.context}><EngineeringProse>{article.intro}</EngineeringProse></div>}
       <figure className={styles.flow}>
         <figcaption>{article.flow.title}</figcaption>
-        <ol>{article.flow.nodes.map((node, index) => <li key={node}><span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>{node}</li>)}</ol>
+        {article.flow.mode === "conditions" ? <ul>{article.flow.nodes.map((node) => <li key={node}>{node}</li>)}</ul> : <ol>{article.flow.nodes.map((node, index) => <li key={node}><span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>{node}</li>)}</ol>}
       </figure>
       <nav className={styles.contents} aria-label="이 사례의 목차"><span>Contents</span><ol>{article.chapters.map((chapter, index) => <li key={chapter.title}><a href={`#chapter-${index + 1}`}>{chapter.title} <span aria-hidden="true">↓</span></a></li>)}</ol></nav>
       {article.chapters.map((chapter, index) => <article className={styles.chapter} id={`chapter-${index + 1}`} key={chapter.title}>

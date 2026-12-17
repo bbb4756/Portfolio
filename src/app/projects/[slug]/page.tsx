@@ -26,6 +26,10 @@ export default async function ProjectDetail({ params }: { params: Promise<{ slug
   const previous = projects[(index - 1 + projects.length) % projects.length];
   const next = projects[(index + 1) % projects.length];
   const relatedCases = project.engineeringCaseIds.map((id) => engineeringCases.find((item) => item.id === id)).filter((item) => item !== undefined);
+  if (slug === "donbangseok") {
+    const renderingCase = engineeringCases.find((item) => item.slug === "react-native-rendering-performance" && item.projectIds.includes(project.id));
+    if (renderingCase && !relatedCases.some((item) => item.id === renderingCase.id)) relatedCases.push(renderingCase);
+  }
   const relatedProjects = project.relatedProjectIds.map((id) => projects.find((item) => item.id === id)).filter((item) => item !== undefined);
   const displayIndex = index >= 0 ? index + 1 : 1;
   const isOndaji = project.slug === "ondaji";
@@ -34,7 +38,7 @@ export default async function ProjectDetail({ params }: { params: Promise<{ slug
   const overview = project.detailedIntroduction && (
     <section className="detail-introduction">
       <p className="eyebrow">{isProductCase ? "Project Overview" : "Overview"}</p>
-      <p>{project.detailedIntroduction}</p>
+      <p>{isProductCase ? project.detailedIntroduction.split("\n\n").map((paragraph, index) => <span key={paragraph}>{index > 0 && <><br /><br /></>}{paragraph}</span>) : project.detailedIntroduction}</p>
     </section>
   );
   return (

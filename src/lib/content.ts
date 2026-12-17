@@ -15,6 +15,7 @@ import {
 import { getAdminSession } from "./session";
 import { presentRelationshipProject, relationshipScreens } from "./relationship-case-study";
 import { presentOndajiMedia, ondajiRepresentativeMedia } from "./ondaji-media";
+import { presentApprovedProject, presentApprovedEngineering } from "./approved-public-copy";
 
 type Parser<T> = { safeParse: (value: unknown) => { success: boolean; data?: T; error?: unknown } };
 
@@ -44,6 +45,7 @@ export async function getAllProjects(): Promise<Project[]> {
     })
     .map(presentRelationshipProject)
     .map(presentOndajiMedia)
+    .map(presentApprovedProject)
     .sort((a, b) => a.order - b.order);
 }
 
@@ -70,7 +72,7 @@ export async function getExperiences(): Promise<Experience[]> {
 
 export async function getEngineeringCases(): Promise<EngineeringCase[]> {
   noStore();
-  return (await readCollection<EngineeringCase>("engineering", engineeringCaseSchema)).sort((a, b) => a.order - b.order);
+  return (await readCollection<EngineeringCase>("engineering", engineeringCaseSchema)).map(presentApprovedEngineering).sort((a, b) => a.order - b.order);
 }
 
 export async function getPublishedEngineeringCases() {

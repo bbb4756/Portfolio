@@ -9,7 +9,7 @@ export function BlockRenderer({ block, media, projects, projectSlug }: { block: 
   if (block.type === "timeline" && ["ondaji", "gyeolgwamisang"].includes(projectSlug ?? "")) return <ContributionList block={block} />;
   if (block.type === "device-showcase" && projectSlug === "gyeolgwamisang") return <ProductMediaSequence block={block} media={media} />;
   if (block.type === "callout" && projectSlug === "gyeolgwamisang") return <section className="case-block product-launch"><header className="product-section-heading"><p className="eyebrow">Launch &amp; Verification</p><h2>{block.title}</h2></header><p>{block.body}</p></section>;
-  if (block.type === "text") return <section className={`case-block prose-block preset-${block.preset}`}><p className="eyebrow">Project Context</p>{block.title && <h2>{block.title}</h2>}<p>{block.body}</p>{block.emphasis && <strong>{block.emphasis}</strong>}</section>;
+  if (block.type === "text") return <section className={`case-block prose-block preset-${block.preset}`}><p className="eyebrow">Project Context</p>{block.title && <h2>{block.title}</h2>}{(projectSlug === "donbangseok" ? block.body.split("\n\n") : [block.body]).map((paragraph) => <p key={paragraph}>{paragraph}</p>)}{block.emphasis && <strong>{block.emphasis}</strong>}</section>;
   if (block.type === "image" || block.type === "video") {
     const item = media.find((entry) => entry.id === block.mediaId);
     if (!item) return null;

@@ -9,6 +9,9 @@ function origin(value?: string) {
 const nextConfig: NextConfig = {
   turbopack: { root: process.cwd() },
   allowedDevOrigins: ["127.0.0.1"],
+  async redirects() {
+    return [{ source: "/engineering/sentry-frontend-observability", destination: "/engineering/sentry-jira-slack-automation", permanent: true }];
+  },
   async headers() {
     const scriptPolicy = process.env.NODE_ENV === "development" ? "'self' 'unsafe-inline' 'unsafe-eval'" : "'self' 'unsafe-inline'";
     const publicMediaOrigin = origin(process.env.CMS_MEDIA_PUBLIC_BASE_URL);

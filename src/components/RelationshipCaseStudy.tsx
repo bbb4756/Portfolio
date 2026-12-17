@@ -59,7 +59,7 @@ export function RelationshipCaseStudy() {
           return <figure className={styles.technicalFlow}><figcaption>{flow.title}</figcaption><ol>{flow.steps.map(([label, detail]) => <li key={label}><strong>{label}</strong><span>{detail}</span></li>)}</ol><p className={styles.flowSource}>실제 코드 흐름 · {flow.source}</p></figure>;
         })()}
         {item.measurements && <figure className={styles.measurements}><figcaption>브라우저 PDF의 과거 측정 · 서로 다른 측정 기준</figcaption><dl>{item.measurements.map((measurement) => <div key={measurement.label}><dt>{measurement.label}</dt><dd><strong>{measurement.value}</strong><p>{measurement.condition}</p></dd></div>)}</dl></figure>}
-        <section><h3>{item.id === "pdf-rendering" ? "서버 PDF와 데이터 일관성" : "검증과 결과"}</h3><p>{item.verification}</p></section>
+        <section><h3>{item.id === "pdf-rendering" ? "서버 PDF와 데이터 일관성" : item.id === "async-purchase-state" ? "서버 검증" : "검증과 결과"}</h3><p>{item.verification}</p></section>
         <a className={styles.back} href="#relationship-cases">기술 사례 목록으로 <span aria-hidden="true">↑</span></a>
       </div>
     </section>)}

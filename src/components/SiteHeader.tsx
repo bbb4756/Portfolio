@@ -6,7 +6,6 @@ export function SiteHeader() {
       <Link href="/" className="wordmark" aria-label="GK — Gyuri Kim home">GK</Link>
       <nav aria-label="Primary navigation">
         <Link href="/projects">Projects</Link>
-        <Link href="/engineering">Engineering</Link>
         <Link href="/#experience">Experience</Link>
         <Link href="/#contact">Contact</Link>
       </nav>
