@@ -1,0 +1,33 @@
+{
+  "projectSlug": "ondaji",
+  "featuredMediaId": "ondaji-representative-localbox",
+  "screens": [
+    {
+      "id": "ondaji-representative-feed",
+      "title": "메인 피드 · 모바일 웹",
+      "alt": "동네 일상 사진과 게시물 설명, 반응 기능을 보여주는 온닫이 메인 피드",
+      "description": "실제 서비스 C01 화면. 개인 프로필과 지역 표시만 블러 처리했습니다.",
+      "file": "/media/ondaji-representative/feed.png",
+      "originalWidth": 430,
+      "originalHeight": 930
+    },
+    {
+      "id": "ondaji-representative-localbox",
+      "title": "공식 로컬박스 · 모바일 웹",
+      "alt": "온닫이 공식 프로필과 콘텐츠 그리드를 보여주는 로컬박스 홈 화면",
+      "description": "실제 서비스 C07 화면. 온닫이 공식 계정의 공개 콘텐츠입니다.",
+      "file": "/media/ondaji-representative/localbox.png",
+      "originalWidth": 430,
+      "originalHeight": 930
+    },
+    {
+      "id": "ondaji-representative-region-results",
+      "title": "지역 검색과 기관 목록 · 모바일 웹",
+      "alt": "대치동 검색 위치와 대치1동·역삼2동 주민센터 목록이 연결된 온닫이 지도 화면",
+      "description": "실제 서비스 C10 화면. 지도 검색 결과와 기관 바텀시트를 함께 표시했습니다.",
+      "file": "/media/ondaji-representative/region-results.png",
+      "originalWidth": 430,
+      "originalHeight": 930
+    }
+  ]
+}
