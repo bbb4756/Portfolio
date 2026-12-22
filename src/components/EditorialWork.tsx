@@ -50,7 +50,7 @@ export function EditorialWork({ projects, media, resultDetailsHref }: { projects
           const result = project.blocks.flatMap((block) => block.type === "timeline" ? block.items : []).find((item) => item.result?.summary)?.result;
           return (
           <article className={`editorial-project editorial-project-${index + 1}`} data-editorial-project key={project.id}>
-            <Link href={`/projects/${project.slug}`} className="editorial-project-media">
+            <Link href={`/projects/${project.slug}`} className="editorial-project-media" aria-label={`${project.name} 프로젝트 상세 보기`}>
               <MediaStage project={project} media={media} restrained />
             </Link>
             <div className="editorial-project-copy">
@@ -60,6 +60,9 @@ export function EditorialWork({ projects, media, resultDetailsHref }: { projects
               {project.role && <p className="editorial-project-role"><span>Role</span>{project.role}</p>}
               {result?.summary && <div className="editorial-project-result"><p><strong>로컬 빌드 시간 {result.label.replace(/^[−-]/, "")} 단축</strong></p><small>{result.value} · 캐시 없는 로컬 프로덕션 빌드 기준</small>{resultDetailsHref && <Link href={resultDetailsHref} className="result-details-link">측정 조건 ↗</Link>}</div>}
               <p>{project.listDescription}</p>
+              <Link href={`/projects/${project.slug}`} className="editorial-project-detail-link" aria-label={`${project.name} 프로젝트 상세 보기`}>
+                프로젝트 상세 보기 <span aria-hidden="true">↗</span>
+              </Link>
               <div className="tag-list">{project.techStack.map((tag) => <span key={tag}>{tag}</span>)}</div>
             </div>
           </article>
