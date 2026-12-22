@@ -3,6 +3,7 @@ import { OndajiEngineeringCaseStudy } from "@/components/OndajiEngineeringCaseSt
 import { ondajiCaseLinks } from "@/lib/preview/ondaji-case-links";
 import pendingStyles from "./preview-pending.module.css";
 import type { Metadata } from "next";
+import { socialMetadata } from "@/lib/social-metadata";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { EngineeringProse } from "@/components/EngineeringProse";
@@ -15,12 +16,21 @@ import { getMedia, getPublishedEngineeringCases, getPublishedProjects } from "@/
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const previewArticle = getOndajiEngineeringCase(slug);
-  if (previewArticle) return { title: `${previewArticle.title} — Engineering Case`, description: previewArticle.summary };
+  if (previewArticle) {
+    const title = `${previewArticle.title} — Engineering Case`;
+    return { title, description: previewArticle.summary, ...socialMetadata(`/engineering/${slug}`, title, previewArticle.summary) };
+  }
   const cases = await getPublishedEngineeringCases();
   const item = cases.find((entry) => entry.slug === slug);
   const pending = process.env.CMS_ENVIRONMENT === "preview" ? Object.values(ondajiCaseLinks).find(entry => entry.slug === slug) : undefined;
-  if (!item && pending) return { title: `${pending.title} — Engineering Case`, description: "상세 내용 준비 중" };
-  return item ? { title: `${item.title} — Engineering Case`, description: item.summary || item.background } : {};
+  if (!item && pending) {
+    const title = `${pending.title} — Engineering Case`;
+    return { title, description: "상세 내용 준비 중", ...socialMetadata(`/engineering/${slug}`, title, "상세 내용 준비 중") };
+  }
+  if (!item) return {};
+  const title = `${item.title} — Engineering Case`;
+  const description = item.summary || item.background;
+  return { title, description, ...socialMetadata(`/engineering/${slug}`, title, description) };
 }
 
 export default async function EngineeringDetail({ params }: { params: Promise<{ slug: string }> }) {

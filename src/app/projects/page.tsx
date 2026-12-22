@@ -3,6 +3,9 @@ import { getMedia, getPublishedProjects } from "@/lib/content";
 import { SiteHeader } from "@/components/SiteHeader";
 import { MediaStage } from "@/components/MediaStage";
 import { projectIntroduction } from "@/lib/approved-public-copy";
+import { socialMetadata } from "@/lib/social-metadata";
+
+export const metadata = socialMetadata("/projects");
 
 export default async function ProjectsPage() {
   const [projects, media] = await Promise.all([getPublishedProjects(), getMedia()]);

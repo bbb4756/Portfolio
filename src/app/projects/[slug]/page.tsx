@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { socialMetadata } from "@/lib/social-metadata";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BlockRenderer } from "@/components/BlockRenderer";
@@ -15,7 +16,10 @@ import { RelationshipCaseStudy } from "@/components/RelationshipCaseStudy";
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const project = await getProjectBySlug((await params).slug);
-  return project ? { title: project.seoTitle || project.name, description: project.seoDescription || project.oneLiner } : {};
+  if (!project) return {};
+  const title = project.seoTitle || project.name;
+  const description = project.seoDescription || project.oneLiner;
+  return { title, description, ...socialMetadata(`/projects/${project.slug}`, title, description) };
 }
 
 export default async function ProjectDetail({ params }: { params: Promise<{ slug: string }> }) {
