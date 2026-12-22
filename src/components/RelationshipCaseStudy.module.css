@@ -27,6 +27,7 @@
 .prose h3 { font-size: 18px; font-weight: 550; margin: 0 0 14px; line-height: 1.6; }
 .prose p,.prose :global(.engineering-richtext) { margin: 0; font-size: 17px; line-height: 1.8; color: #d1d4cd; word-break: keep-all; }
 .prose :global(.engineering-richtext) + :global(.engineering-richtext) { margin-top: 18px; }
+.prose section > p + p { margin-top: 18px; }
 .measurements { margin-inline: 0; margin-bottom: 30px; padding-block: 22px; border-block: 1px solid var(--line); }
 .measurements figcaption { font-size: 13px; line-height: 1.7; color: #c7cbc3; }
 .measurements dl { margin-bottom: 0; }
@@ -72,8 +73,24 @@
 .technicalFlow strong { font-size: 15px; font-weight: 550; }
 .technicalFlow span { color: #c7cbc3; font-size: 14px; margin-top: 4px; }
 .prose .flowSource { font-size: 11px; color: #a9afa3; margin-top: 22px; overflow-wrap: anywhere; word-break: normal; }
+.technicalFlow .analysisBranches { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; padding: 0; margin: 18px 0 0; list-style: none; }
+.technicalFlow .analysisBranches li { padding: 12px 0 0; border-left: 0; border-top: 1px solid var(--line); }
+.technicalFlow .analysisBranches li::before,.technicalFlow .analysisBranches li::after { content: none; }
+.comparison { width: 100%; border-collapse: collapse; margin-top: 18px; font-size: 14px; line-height: 1.7; }
+.comparison th,.comparison td { text-align: left; padding: 12px 8px; border-bottom: 1px solid var(--line); word-break: keep-all; }
+.comparison th { font-weight: 500; color: #d1d4cd; }
+.comparison td:last-child { color: var(--accent); }
+.mobileReport { margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--line); max-width: 68ch; }
+.mobileReport h3 { font-size: 20px; line-height: 1.5; margin: 0 0 16px; font-weight: 550; }
+.mobileReport p { font-size: 17px; line-height: 1.8; color: #d1d4cd; word-break: keep-all; }
+.mobileReportScreens { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px; margin-top: 24px; }
+.mobileReportScreens figure { min-width: 0; margin: 0; }
+.mobileReportScreens img { display: block; width: 100%; height: auto; }
 @media (max-width: 800px) {
   .evidenceGrid { grid-template-columns: 1fr; gap: 32px; }
   .evidenceGrid img { height: auto; max-height: 480px; margin-inline: auto; }
   .technicalFlow li { padding-left: 20px; }
+  .technicalFlow .analysisBranches { grid-template-columns: 1fr; gap: 14px; }
+  .mobileReport p { font-size: 16px; }
+  .mobileReportScreens { grid-template-columns: 1fr; }
 }

@@ -74,12 +74,12 @@
   ],
   "highlights": [
     {
-      "title": "Android WebView 지도 플리커 트러블슈팅",
+      "title": "Android WebView 지도 화면 깜빡임(Flickering) 해결",
       "tech": "Android WebView · Naver Maps · Rendering",
       "paragraphs": [
-        "Android WebView에서 Naver Maps의 panTo 실행 시 흰색 레이어가 반복적으로 나타나는 문제를 확인했습니다. 지도 이동 API, Polygon 갱신, Modal 구조 및 WebView 렌더링 설정을 변경하며 약 10차례 비교 검증했습니다.",
+        "Android WebView에서 Naver Maps의 panTo 실행 시 지도 위에 흰색 레이어가 순간적으로 나타나 화면이 깜빡이는 현상이 발생했습니다. 지도 이동 API, Polygon 갱신, Modal 구조 및 WebView 렌더링 설정을 변경하며 약 10차례 비교 검증했습니다.",
         "setCenter와 requestAnimationFrame을 활용해 약 300ms의 감속 이동 애니메이션을 구현하고, Polygon 갱신 범위와 CSS 레이어 합성 조건을 조정했습니다.",
-        "하드웨어 가속을 유지하면서 반복 플리커를 해결했으며, 바텀시트가 가리는 지도 영역을 고려한 투영 좌표 기반 수직 오프셋도 적용했습니다."
+        "하드웨어 가속을 유지하면서 반복 깜빡임를 해결했으며, 바텀시트가 가리는 지도 영역을 고려한 투영 좌표 기반 수직 오프셋도 적용했습니다."
       ]
     },
     {
@@ -130,12 +130,21 @@
       ]
     },
     {
-      "title": "AI Agent 기반 운영 버그 대응 워크플로 개선",
+      "title": "AI Harness 구축 및 버그 수정 워크플로 자동화",
       "tech": "AI Harness · AI Agent · Sentry · Jira",
       "paragraphs": [
-        "기존 사내 Harness에 sentry-bug-fix Skill을 추가해 Jira·Sentry 조사, 프론트엔드 수정 범위 판단, 최소 범위의 코드 수정, 정적 검사 및 실제 화면 검증 절차를 표준화했습니다.",
-        "백엔드·외부 SDK에서 발생한 오류와 원인이 불명확한 사례는 자동 수정 대상에서 제외하고, 개발자 승인 이후에만 커밋·푸시·PR 생성 단계로 진행하도록 구성했습니다.",
-        "실제 모바일 이미지 확대 오류 대응에 적용하고 수정 동작의 검증 영상을 확보했습니다."
+        "관리자 백오피스 프로젝트의 AI Harness를 직접 구축하고, 사용자 서비스에서는 PL 주도의 팀 공통 Harness 구축 및 개선에 참여했습니다.",
+        "팀 공통 Harness에 sentry-bug-fix Skill을 추가해 Jira·Sentry 이슈 조사, 프론트엔드 수정 범위 판단, 코드 수정 및 화면 검증, 승인 후 PR 작성 절차를 정의했습니다.",
+        "오류 원인이 백엔드나 외부 SDK에 있거나 원인을 특정할 수 없는 경우에는 에이전트가 코드를 수정하지 않도록 설정했습니다.",
+        "실제 모바일 이미지 확대 오류에 적용해 터치 수 검증과 touchcancel 처리를 추가하고 모바일 Chromium 환경에서 동작을 확인했습니다."
+      ]
+    },
+    {
+      "title": "백오피스 추천 가중치 시뮬레이터",
+      "tech": "UCB · Backoffice",
+      "paragraphs": [
+        "제공된 UCB 계산식을 활용해 탐험·활용 점수와 키워드 보너스를 계산하고, 가중치 변경에 따른 예상 노출 순위를 확인할 수 있는 관리 화면을 구현했습니다.",
+        "가중치 입력, 시뮬레이션, 서버 저장 단계를 분리하고 시뮬레이션 이후 입력값이 변경되면 다시 결과를 검토한 후 저장하도록 처리했습니다."
       ]
     }
   ],

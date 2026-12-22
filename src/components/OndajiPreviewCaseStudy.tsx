@@ -56,7 +56,10 @@ export function OndajiPreviewCaseStudy({ cases }: { project: Project; media: Med
       </article>)}
     </EditorialCaseSection>
     <EditorialCaseSection number="05" label="Additional Contributions" title="추가 개발 기여">
-      <div className="case-additional-list">{content.additional.map((item, i) => <article key={item.title}><header><span className="case-category">0{i + 1} / {ondajiCaseLinks[additionalCaseKeys[i]].category}</span><h3>{item.title}</h3><span className="case-additional-stack">{item.tech}</span></header><div className="case-additional-body">{paragraphs(item.paragraphs)}{technicalLink(additionalCaseKeys[i])}</div></article>)}</div>
+      <div className="case-additional-list">{content.additional.map((item, i) => {
+        const caseKey = additionalCaseKeys[i];
+        return <article key={item.title}><header><span className="case-category">0{i + 1} / {caseKey ? ondajiCaseLinks[caseKey].category : "Backoffice"}</span><h3>{item.title}</h3><span className="case-additional-stack">{item.tech}</span></header><div className="case-additional-body">{paragraphs(item.paragraphs)}{caseKey && technicalLink(caseKey)}</div></article>;
+      })}</div>
     </EditorialCaseSection>
   </>;
 }
