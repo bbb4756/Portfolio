@@ -23,7 +23,13 @@ export function presentApprovedProject(project: Project): Project {
 }
 
 export function presentApprovedEngineering(item: EngineeringCase): EngineeringCase {
-  if (item.slug === "android-webview-map-rendering") return { ...item, ...copy.engineeringOverrides[item.slug] };
+  if (item.slug === "react-native-rendering-performance") return { ...item, ...copy.engineeringOverrides[item.slug] };
+  if (item.slug === "android-webview-map-rendering") {
+    const presented = { ...item, ...copy.engineeringOverrides[item.slug] };
+    return Object.fromEntries(Object.entries(presented).map(([key, value]) => [key,
+      typeof value === "string" ? value.replaceAll("플리커", "깜빡임") : value,
+    ])) as EngineeringCase;
+  }
   if (item.slug !== "react-native-webview-bridge") return item;
   return {
     ...item,

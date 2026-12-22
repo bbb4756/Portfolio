@@ -7,7 +7,7 @@ import { approvedPublicCopy } from "@/lib/approved-public-copy";
 
 const focusSelection = [
   { slug: "tanstack-query-cache-consistency", title: "TanStack Query 사용자별 캐시 정합성 개선", resultIndex: 0 },
-  { slug: "android-webview-map-rendering", title: "Android WebView 지도 플리커 해결", resultIndex: 0 },
+  { slug: "android-webview-map-rendering", title: "Android WebView 지도 화면 깜빡임 해결", resultIndex: 0 },
   { slug: "next-react-major-migration", title: "Next.js 마이그레이션 및 빌드 최적화", resultIndex: 1 },
 ];
 

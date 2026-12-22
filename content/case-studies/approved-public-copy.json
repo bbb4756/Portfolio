@@ -1,5 +1,5 @@
 {
-  "introduction": "React·Next.js 기반 웹 서비스, React Native 앱 및 WebView 기반 하이브리드 앱을 개발·운영해 온 프론트엔드 개발자입니다.\n\nNext.js·React 메이저 버전 전환 전략을 수립하고, Sentry·Jira·Slack 기반 운영 오류 대응과 Renovate·Jenkins 기반 의존성 관리 및 빌드 검증을 자동화했습니다.\n\n하네스 엔지니어링을 통해 AI Agent의 작업 범위, 독립 리뷰, 회귀 검증 및 승인 절차를 설계했으며, 이를 활용해 개인 서비스의 기획부터 풀스택 개발, 결제 연동, 프로덕션 배포까지 단독으로 수행한 경험이 있습니다.",
+  "introduction": "React·Next.js 기반 웹 서비스, React Native 앱 및 WebView 기반 하이브리드 앱을 개발·운영해 온 프론트엔드 개발자입니다.\n\n위치 기반 소셜 플랫폼의 사용자 앱과 관리자 백오피스를 개발하며 지도 검색, 회원 인증, 콘텐츠 편집 기능을 구현했습니다. Android WebView의 렌더링 문제 해결부터 Next.js·React 마이그레이션, Sentry 기반 운영 오류 대응 자동화까지 담당했습니다.\n\n하네스 엔지니어링을 통해 AI Agent의 작업 범위와 독립 리뷰, 회귀 검증 및 승인 절차를 설계했으며, 이를 활용해 개인 서비스의 기획부터 풀스택 개발, 결제 연동 및 출시까지 단독으로 수행한 경험이 있습니다.",
   "projectIntroductions": {
     "ondaji": "위치 기반 로컬 커뮤니티의 사용자 웹·하이브리드 앱 및 백오피스를 개발했습니다. Web–Native 권한 연동, 지도 렌더링 오류 해결, Next.js·React 마이그레이션과 Sentry 기반 운영 대응 자동화를 담당했습니다.",
     "gyeolgwamisang": "22개 상황형 문항을 기반으로 개인화된 분석 결과와 리포트를 제공하는 웹 서비스를 단독 기획·개발했습니다. 분석 엔진부터 결제, 구매본 버전 관리, PDF 생성 및 프로덕션 배포까지 구현했습니다.",
@@ -19,15 +19,26 @@
     "title": "React Native 앱 개발 및 운영",
     "paragraphs": [
       "React Native 기반 리워드 앱의 기능 개발과 Android 출시·업데이트를 담당했습니다.",
-      "Context API 중심의 전역 상태를 Recoil 기반으로 재구성해 컴포넌트별 상태 구독 범위를 줄이고, 5,000줄 이상의 불필요·중복 레거시 코드를 정리했습니다.",
-      "기존 경력 자료에 기록된 초기 렌더링 시간은 3.3초에서 1.9초로 약 42% 단축됐습니다. 당시 측정 기기·빌드 환경·반복 횟수 및 원시 로그는 확인되지 않았습니다."
+      "Context API 중심의 전역 상태 관리 구조를 Recoil로 전환하고, 각 컴포넌트가 필요한 상태만 구독하도록 변경했습니다. 공통 컴포넌트와 유틸리티를 정리하고 5,000줄 이상의 불필요하거나 중복된 레거시 코드를 제거했습니다.",
+      "백엔드와 협업해 전체 리뷰 일괄 조회를 Cursor 기반 Pagination으로 변경했습니다.",
+      "Axios Interceptor 기반 토큰 자동 갱신과 EncryptedStorage를 적용했습니다.",
+      "Android 메인 개발자로 Google Play 출시·심사·버전 관리를 담당했습니다."
     ]
   },
   "engineeringOverrides": {
     "android-webview-map-rendering": {
-      "title": "Android WebView 지도 플리커 트러블슈팅",
+      "title": "Android WebView 지도 화면 깜빡임(Flickering) 해결",
       "solution": "",
-      "implementation": "panTo 대신 setCenter를 활용하고, requestAnimationFrame과 감속 곡선을 적용해 약 300ms의 지도 이동을 구현했습니다.\n\nPolygon 갱신 범위를 줄이고 translate3d·backface-visibility 등 CSS 레이어 합성 조건을 조정했습니다. 소프트웨어 렌더링 전환은 WebView 재마운트와 화면 상태 초기화를 일으켜 최종 해결 방식에서 제외했습니다.\n\n바텀시트에 가려지는 지도 영역은 지도 투영 좌표의 수직 오프셋을 적용해 보정했습니다."
+      "implementation": "panTo 대신 setCenter를 활용하고, requestAnimationFrame과 감속 곡선을 적용해 약 300ms의 지도 이동을 구현했습니다.\n\nPolygon 갱신 범위를 줄이고 translate3d·backface-visibility 등 CSS 레이어 합성 조건을 조정했습니다. 소프트웨어 렌더링 전환은 WebView 재마운트와 화면 상태 초기화를 일으켜 최종 해결 방식에서 제외했습니다.\n\n바텀시트에 가려지는 지도 영역은 지도 투영 좌표의 수직 오프셋을 적용해 보정했습니다.",
+      "summary": "하드웨어 가속을 유지하면서 지도 이동 시 발생하던 깜빡임 해결",
+      "background": "Android WebView에서 Naver Maps의 panTo 실행 시 지도 위에 흰색 레이어가 순간적으로 나타나 화면이 깜빡이는 현상이 발생했습니다.\n\n지도 이동 중 화면이 여러 차례 깜빡여 정상적인 사용 흐름에 영향을 주었습니다.",
+      "result": "- 하드웨어 가속을 유지하면서 지도 이동 시 발생하던 깜빡임 해결\n- 기존 `panTo`와 유사한 지도 이동 경험 확보\n- 실제 운영 서비스 반영"
+    },
+    "react-native-rendering-performance": {
+      "title": "React Native 렌더링 성능 및 레거시 구조 개선",
+      "summary": "전역 상태 구독 범위를 줄이고 불필요한 컴포넌트 리렌더링 개선",
+      "verification": "",
+      "result": "각 컴포넌트가 필요한 상태만 구독하도록 변경해 불필요한 리렌더링을 줄이고, 중복되거나 사용하지 않는 레거시 코드 5,000줄 이상을 제거했습니다."
     }
   },
   "bridgeNavigation": {
