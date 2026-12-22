@@ -4,6 +4,9 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { MagneticHero } from "@/components/MagneticHero";
 import { EditorialWork } from "@/components/EditorialWork";
 import { approvedPublicCopy } from "@/lib/approved-public-copy";
+import { socialMetadata } from "@/lib/social-metadata";
+
+export const metadata = socialMetadata("/");
 
 const focusSelection = [
   { slug: "tanstack-query-cache-consistency", title: "TanStack Query 사용자별 캐시 정합성 개선", resultIndex: 0 },
