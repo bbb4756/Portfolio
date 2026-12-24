@@ -13,6 +13,9 @@ export function presentApprovedProject(project: Project): Project {
   return {
     ...project,
     listDescription: projectIntroduction(project),
+    techStack: project.slug === "donbangseok"
+      ? Array.from(new Set([...project.techStack, ...copy.donbangseokContext.additionalTechStack]))
+      : project.techStack,
     blocks: project.slug === "donbangseok" ? project.blocks.map((block) => block.id === "dbs-intro" && block.type === "text" ? {
       ...block,
       title: copy.donbangseokContext.title,

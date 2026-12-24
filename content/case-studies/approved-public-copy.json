@@ -16,11 +16,12 @@
     }
   ],
   "donbangseokContext": {
+    "additionalTechStack": ["Recoil", "Context API", "Axios", "AsyncStorage", "EncryptedStorage", "Android SDK"],
     "title": "React Native 앱 개발 및 운영",
     "paragraphs": [
-      "React Native 기반 리워드 앱의 기능 개발과 Android 출시·업데이트를 담당했습니다.",
+      "React Native 기반 리워드 앱의 기능 개발과 Android 출시·업데이트를 담당했습니다. 재직 당시 누적 가입자는 10만 명 이상, MAU는 약 5,000명이었습니다.",
       "Context API 중심의 전역 상태 관리 구조를 Recoil로 전환하고, 각 컴포넌트가 필요한 상태만 구독하도록 변경했습니다. 공통 컴포넌트와 유틸리티를 정리하고 5,000줄 이상의 불필요하거나 중복된 레거시 코드를 제거했습니다.",
-      "백엔드와 협업해 전체 리뷰 일괄 조회를 Cursor 기반 Pagination으로 변경했습니다.",
+      "백엔드와 협업해 전체 리뷰 일괄 조회를 Cursor 기반 Pagination으로 변경했습니다. 리뷰 목록 로딩 시간은 약 57% 단축됐습니다(2.1초 → 0.9초).",
       "Axios Interceptor 기반 토큰 자동 갱신과 EncryptedStorage를 적용했습니다.",
       "Android 메인 개발자로 Google Play 출시·심사·버전 관리를 담당했습니다."
     ]

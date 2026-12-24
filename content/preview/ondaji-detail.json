@@ -3,11 +3,30 @@
   "hero": {
     "role": "Frontend Engineer · Web / Hybrid App / Backoffice",
     "techStack": [
+      "React",
       "Next.js",
-      "React Native",
       "TypeScript",
+      "React Native",
+      "Expo",
+      "Expo Router",
+      "WebView Bridge",
+      "Firebase/FCM",
       "TanStack Query",
-      "Sentry"
+      "Zustand",
+      "React Hook Form",
+      "styled-components",
+      "Axios",
+      "Naver Maps",
+      "Quill",
+      "Sentry",
+      "Jira Automation",
+      "Slack",
+      "Renovate",
+      "Jenkins",
+      "Docker",
+      "Turbopack",
+      "Git",
+      "GitHub Actions"
     ],
     "period": "2025.04 — 현재",
     "subtitle": "동네 콘텐츠와 장소, 사람을 연결하는 위치 기반 로컬 커뮤니티",
@@ -42,7 +61,7 @@
       "tech": "Next.js · React Native · TypeScript",
       "paragraphs": [
         "기존 Web–Native Bridge를 활용해 웹의 카메라·사진·위치 권한 요청을 React Native의 OS 권한 처리와 연결했습니다. granted·denied·blocked·unavailable 상태에 따라 후속 기능과 설정 안내를 분기하고, 일반 브라우저와 앱의 권한 처리 흐름을 구분했습니다.",
-        "사진 첨부 및 QR 이미지 저장 기능을 네이티브 API와 연동하고 처리 결과를 웹 화면에 반영했습니다."
+        "사진 첨부 및 QR 이미지 저장 기능을 네이티브 API와 연동하고 처리 결과를 웹 화면에 반영했습니다. 이메일에서 약관 재동의 링크를 누르면 앱의 재동의 화면으로 이동하도록 Deep Link 처리를 개선했습니다."
       ]
     },
     {
@@ -79,7 +98,7 @@
       "paragraphs": [
         "Android WebView에서 Naver Maps의 panTo 실행 시 지도 위에 흰색 레이어가 순간적으로 나타나 화면이 깜빡이는 현상이 발생했습니다. 지도 이동 API, Polygon 갱신, Modal 구조 및 WebView 렌더링 설정을 변경하며 약 10차례 비교 검증했습니다.",
         "setCenter와 requestAnimationFrame을 활용해 약 300ms의 감속 이동 애니메이션을 구현하고, Polygon 갱신 범위와 CSS 레이어 합성 조건을 조정했습니다.",
-        "하드웨어 가속을 유지하면서 반복 깜빡임를 해결했으며, 바텀시트가 가리는 지도 영역을 고려한 투영 좌표 기반 수직 오프셋도 적용했습니다."
+        "하드웨어 가속을 유지하면서 반복 깜빡임을 해결했으며, 바텀시트가 가리는 지도 영역을 고려한 투영 좌표 기반 수직 오프셋도 적용했습니다."
       ]
     },
     {
@@ -105,7 +124,7 @@
   "additional": [
     {
       "title": "Renovate·Jenkins 기반 의존성 관리 자동화",
-      "tech": "Renovate · Jenkins · Docker · GitHub Actions",
+      "tech": "Renovate · Jenkins · Docker",
       "paragraphs": [
         "Jenkins에서 Self-hosted Renovate를 정기 실행하고 Patch·Minor 일괄 PR, Major 업데이트 분리, minimumReleaseAge 및 PR 동시 생성 제한 정책을 적용했습니다.",
         "브랜치별 Docker 빌드 결과를 GitHub Commit Status(renovate/build)에 기록하고, 실패 로그를 PR 댓글에 전달하도록 구성했습니다. PR 병합과 운영 배포는 개발자의 검토 영역으로 유지했습니다."
@@ -117,16 +136,16 @@
       "paragraphs": [
         "계정 전환 후 이전 사용자의 프로필·약관 정보가 표시되는 캐시 재사용 문제를 수정했습니다.",
         "사용자별 조회 데이터의 Query Key에 userId를 포함하고 비로그인 상태를 별도 범위로 분리했습니다. 이전 계정의 위치 상태가 새로운 사용자의 Feed 조회에 사용되지 않도록 조회 조건도 보완했습니다.",
-        "Query Key Factory와 캐시 무효화·재조회·제거, staleTime·gcTime 적용 기준을 컨벤션 문서와 기술 세미나로 공유했습니다."
+        "Query Key Factory와 캐시 무효화·재조회·제거, staleTime·gcTime 적용 기준을 컨벤션 문서와 프론트엔드 구성원 6명 대상 기술 세미나로 공유했습니다."
       ]
     },
     {
       "title": "회원정보 수정 화면 통합 및 FSD 구조 개선",
-      "tech": "Next.js · TypeScript · FSD",
+      "tech": "Next.js · TypeScript · FSD · GitHub Actions",
       "paragraphs": [
         "회원 유형별 정보 수정 흐름을 [[...view]] Segment와 viewResolver 기반의 URL 라우팅으로 재구성했습니다.",
         "useProfilePageRouting에서 진입 경로 검증·폼 초기화·Redirect를 처리하고, 별도의 단계가 필요한 이메일·비밀번호·담당자 변경에는 기존 Step과 FormProvider를 유지했습니다.",
-        "팀의 FSD 구조 전환에서는 회원정보 설정 도메인을 담당하고, 공통 약관 데이터 및 UI를 entities/terms로 분리했습니다."
+        "팀의 FSD 구조 전환에서는 회원정보 설정 도메인을 담당하고, 공통 약관 데이터 및 UI를 entities/terms로 분리했습니다. GitHub Actions로 PR마다 FSD 계층 간 의존성 규칙을 검사하도록 설정했습니다."
       ]
     },
     {
